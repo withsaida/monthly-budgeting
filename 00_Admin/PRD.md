@@ -46,7 +46,7 @@ Metodologi: **Agile solo ala Kanban**, versi ringan.
 
 - Pekerjaan dipecah jadi iterasi kecil (Iterasi 0 sampai 4, lalu v2.0).
 - Satu tugas = satu GitHub Issue = satu cabang (branch), cukup kecil untuk selesai dalam 1 sampai 2 jam.
-- Papan GitHub Projects: To do, Doing, Done.
+- Papan GitHub Projects: Todo, In Progress, Done (K32).
 - Commit tiap satu butir roadmap selesai; push tiap iterasi selesai (dan di akhir sesi kalau berhenti di tengah iterasi), lihat K31.
 - Tiap iterasi punya kriteria "selesai kalau" yang ditulis **sebelum** mulai.
 - Tidak ada tenggat keras. Boleh libur kalau skripsi sedang padat.

@@ -38,6 +38,7 @@ Cara pakai: setiap keputusan baru dan setiap perubahan konsep dicatat di sini. B
 | K29 | Peran Claude: pendamping, bertindak sebagai mentor dan tools. Pemilik adalah murid yang sedang belajar. Claude boleh memberi arahan, tantangan, dan penjelasan terhadap hal yang ditanyakan pemilik | Tujuan proyek adalah belajar | 14 Des 2026 | Terkunci |
 | K30 | Fitur export/download hasil (struk) disediakan, sesuai butir I3-01 di rencana. Cadangan data berupa export/import berkas JSON tidak ditambahkan ke rencana, kecuali pemilik memintanya nanti | Sesuai jawaban pemilik atas P8 | 14 Des 2026 | Terkunci |
 | K31 | Kebiasaan Git: commit tiap satu butir roadmap selesai; push tiap iterasi selesai, dan juga di akhir sesi kerja kalau berhenti di tengah iterasi. Awalan pesan commit (`feat:`, `docs:`, `fix:`) opsional | Proyek kecil, jadi push tidak perlu sering; commit per butir menjaga riwayat rapi | 14 Des 2026 | Terkunci |
+| K32 | Papan GitHub Projects memakai templat Board bawaan GitHub dengan kolom Todo, In Progress, Done (bukan To do, Doing, Done). Issue dari repo `monthly-budgeting` diimpor otomatis ke papan. Isi 7 Issue Iterasi 1 mengikuti tabel kebutuhan I1-01 sampai I1-07 di PRD | Nama bawaan GitHub dipakai apa adanya supaya tidak perlu diatur ulang; impor otomatis menghemat pemasangan kartu satu per satu | 14 Des 2026 | Terkunci |
 
 ## B. Perlu diputuskan atau dikonfirmasi
 
@@ -68,3 +69,4 @@ Tidak ada yang terbuka saat ini.
 | 14 Des 2026 | P5, P6, P7, P8 | Ditutup, jadi K27, K28, K29, K30 | Dijawab pemilik |
 | 14 Des 2026 | K10, K11, K15, K17, K13 | Dirapikan | K15 dihapus (digantikan K17); K10 disesuaikan dengan rencana terbaru; K11, K13, K17 disesuaikan teksnya |
 | 14 Des 2026 | K31 | Ditambahkan | Commit per butir roadmap, push per iterasi |
+| 14 Des 2026 | K32 | Ditambahkan | Papan GitHub Projects dengan kolom Todo, In Progress, Done; 7 Issue Iterasi 1 dibuat dan diimpor otomatis; PRD disesuaikan |
