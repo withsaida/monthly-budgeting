@@ -56,6 +56,19 @@
       return
     }
 
+    // tolak nama kembar: huruf besar/kecil dan spasi di ujung diabaikan
+    const namaBaru = nama.trim().toLowerCase()
+    // some: true kalau minimal satu pos memenuhi syarat.
+    // p.id !== idSedangDiubah: pos yang sedang diubah tidak dibandingkan dengan dirinya sendiri.
+    // Di mode tambah idSedangDiubah = null, jadi semua pos ikut dibandingkan.
+    const sudahAda = daftar.some(
+      (p) => p.id !== idSedangDiubah && p.nama.toLowerCase() === namaBaru,
+    )
+    if (sudahAda) {
+      pesan = 'Nama pos sudah ada'
+      return
+    }
+
     if (idSedangDiubah === null) {
       // mode tambah
       daftar.push({ id: idBerikutnya, nama: nama.trim(), nominal: nominal, kategori: kategori })

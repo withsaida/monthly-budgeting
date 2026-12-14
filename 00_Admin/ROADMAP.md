@@ -38,7 +38,7 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 
 - [x] I1-01 Menambah pos (nama, nominal, kategori)
 - [x] I1-02 Mengubah dan menghapus pos
-- [ ] I1-03 Tolak pos dengan nama yang sama (huruf besar atau kecil dianggap sama)
+- [x] I1-03 Tolak pos dengan nama yang sama (huruf besar atau kecil dianggap sama)
 - [ ] I1-04 Pos per bulan atau per hari (nominal dikali jumlah hari bulan terpilih, otomatis)
 - [ ] I1-05 Memilih bulan dan tahun rencana
 - [ ] I1-06 Total per kategori dan total keseluruhan
