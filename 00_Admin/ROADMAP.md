@@ -27,7 +27,7 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 - [x] Struktur folder dibuat: `00_Admin`, `01_Kode`, `02_Desain`, `99_Arsip` (K13)
 - [x] Hal yang masih terbuka di catatan keputusan (bagian B) dijawab (P1 sampai P11 selesai; bagian B kosong)
 - [x] I0-01 Repo GitHub dibuat dan terhubung dengan folder lokal (`withsaida/monthly-budgeting`, private; commit pertama terkirim 14 Des 2026)
-- [ ] I0-02 Proyek Svelte berjalan di komputer sendiri
+- [x] I0-02 Proyek Svelte berjalan di komputer sendiri
 - [ ] I0-03 Papan GitHub Projects dan Issue Iterasi 1 dibuat
 
 **Selesai kalau:** Svelte berjalan di localhost dan papan tugas Iterasi 1 sudah ada.
@@ -99,6 +99,7 @@ Catat setiap kali kamu mundur, mengulang butir, atau mengubah konsep. Satu baris
 | 11 Des 2026 | -    | I0  | Dokumen awal         | PRD, roadmap, dan catatan keputusan pertama dibuat |
 | 14 Des 2026 | I0   | I4  | I4-03, I4-04 | Deploy ke GitHub Pages dipindah dari Iterasi 0 ke Iterasi 4 sebagai garis finis; cek `npm run build` ditambah sebelum deploy (K24) |
 | 14 Des 2026 | I0   | I0  | I0-01 | Selesai: repo dibuat, folder lokal dihubungkan, commit pertama di-push ke GitHub |
+| 14 Des 2026 | I0   | I0  | I0-02 | Selesai: kerangka Svelte + Vite (JavaScript) dibuat di `01_Kode`, halaman bawaan tampil di `localhost:5173` |
 | 14 Des 2026 | I0   | I0  | I0-01, I4-04 | Repo dibuat private dulu, publik sebelum deploy (K17); Git dan identitas sudah siap (K18); folder dipindah ke luar OneDrive (K19) |
 | 11 Des 2026 | I0   | I0  | Struktur folder, I1-03, I1-07 | Folder `docs` diganti `00_Admin` dan ditambah `01_Kode`, `02_Desain`, `99_Arsip` (K13); jumlah hari pos per hari otomatis dari bulan terpilih, maka I1-07 ditambah (K14) |
 
