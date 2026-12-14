@@ -1,0 +1,106 @@
+# Roadmap — Monthly Budgeting
+
+Satu iterasi dianggap **selesai** kalau: semua butirnya tercentang, bukti selesainya ada, dan perubahan konsep sudah dicatat di `catatan_keputusan.md`.
+
+Cara pakai: setelah satu butir selesai, ubah `[ ]` jadi `[x]`. Kalau butir sudah dikerjakan tapi harus diulang, beri tanda 🔁 di depannya dan catat di **Catatan perubahan** di bawah. Jangan dihapus.
+
+Kode seperti `I1-03` adalah nomor kebutuhan. Penjelasan lengkapnya ada di `PRD.md`.
+
+## Progress
+
+| Iterasi | Isi singkat                              | Status   |
+| ------- | ---------------------------------------- | -------- |
+| 0       | Dokumen, repo, kerangka Svelte, deploy   | 🟨 Sedang |
+| 1       | MVP: input pos, total, tampilan struk    | ⬜ Belum |
+| 2       | Simpan data dan template bulanan         | ⬜ Belum |
+| 3       | Export gambar/PDF dan target tabungan    | ⬜ Belum |
+| 4       | Polish tampilan dan README               | ⬜ Belum |
+| v2.0    | Sisa uang saku, persentase, peringatan   | ⬜ Belum |
+
+Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulang
+
+---
+
+## Iterasi 0 — Dokumen, repo, kerangka, deploy
+
+- [x] Folder proyek dan tiga dokumen awal dibuat (PRD, roadmap, catatan keputusan)
+- [x] Struktur folder dibuat: `00_Admin`, `01_Kode`, `02_Desain`, `99_Arsip` (K13)
+- [ ] Hal yang masih terbuka di catatan keputusan (bagian B) dijawab: nama repo, tempat membangun, dan seterusnya
+- [ ] I0-01 Repo GitHub dibuat dan terhubung dengan folder lokal
+- [ ] I0-02 Proyek Svelte berjalan di komputer sendiri
+- [ ] I0-03 Halaman "Hello" tayang di GitHub Pages (repo diubah ke publik dulu, K17)
+- [ ] I0-04 Papan GitHub Projects dan Issue Iterasi 1 dibuat
+
+**Selesai kalau:** link GitHub Pages bisa dibuka dan papan tugas Iterasi 1 sudah ada.
+
+**Catatan belajar:** _isi sendiri_
+
+## Iterasi 1 — MVP
+
+- [ ] I1-01 Menambah pos (nama, nominal, kategori)
+- [ ] I1-02 Mengubah dan menghapus pos
+- [ ] I1-03 Pos per bulan atau per hari (nominal dikali jumlah hari bulan terpilih, otomatis)
+- [ ] I1-07 Memilih bulan dan tahun rencana
+- [ ] I1-04 Total per kategori dan total keseluruhan
+- [ ] I1-05 Tampilan struk belanja
+- [ ] I1-06 Format Rupiah
+
+**Selesai kalau:** aku bisa memasukkan pos-pos satu bulan dan muncul struk dengan total yang benar.
+
+**Catatan belajar:** _isi sendiri_
+
+## Iterasi 2 — Simpan data
+
+- [ ] I2-01 Data tersimpan di browser dan tetap ada setelah dimuat ulang
+- [ ] I2-02 Rencana disimpan per bulan
+- [ ] I2-03 Membuat rencana bulan baru dari template atau bulan lalu
+
+**Selesai kalau:** menutup dan membuka lagi halaman tidak menghilangkan rencana, dan bulan baru bisa dimulai dari bulan lalu.
+
+**Catatan belajar:** _isi sendiri_
+
+## Iterasi 3 — Export dan tabungan
+
+- [ ] I3-01 Unduh struk sebagai gambar atau PDF
+- [ ] I3-02 Target tabungan dan progresnya
+
+**Selesai kalau:** struk bisa diunduh dan target tabungan tampil di struk.
+
+**Catatan belajar:** _isi sendiri_
+
+## Iterasi 4 — Polish
+
+- [ ] I4-01 Tampilan nyaman di HP dan laptop
+- [ ] I4-02 README dengan tangkapan layar dan link demo
+
+**Selesai kalau:** repo siap ditunjukkan sebagai portofolio.
+
+**Catatan belajar:** _isi sendiri_
+
+## v2.0 — Hitung lanjutan
+
+- [ ] V2-01 Uang saku dan sisa
+- [ ] V2-02 Persentase tiap pos
+- [ ] V2-03 Peringatan kalau alokasi melebihi uang saku
+
+**Selesai kalau:** struk menampilkan sisa dan persentase, dan peringatan muncul saat alokasi melebihi uang saku.
+
+**Catatan belajar:** _isi sendiri_
+
+---
+
+## Catatan perubahan
+
+Catat setiap kali kamu mundur, mengulang butir, atau mengubah konsep. Satu baris per kejadian. Alasan lengkapnya ada di `catatan_keputusan.md`.
+
+| Tanggal     | Dari | Ke  | Butir yang terdampak | Alasan                                         |
+| ----------- | ---- | --- | -------------------- | ---------------------------------------------- |
+| 11 Des 2026 | -    | I0  | Dokumen awal         | PRD, roadmap, dan catatan keputusan pertama dibuat |
+| 14 Des 2026 | I0   | I0  | I0-01, I0-03 | Repo dibuat private dulu, publik sebelum deploy (K17); Git dan identitas sudah siap (K18); folder dipindah ke luar OneDrive (K19) |
+| 11 Des 2026 | I0   | I0  | Struktur folder, I1-03, I1-07 | Folder `docs` diganti `00_Admin` dan ditambah `01_Kode`, `02_Desain`, `99_Arsip` (K13); jumlah hari pos per hari otomatis dari bulan terpilih, maka I1-07 ditambah (K14) |
+
+## Ide di luar rencana (parkir dulu)
+
+Ide yang muncul di tengah jalan ditaruh di sini, tidak langsung dikerjakan.
+
+- Tracking pengeluaran harian real-time (di-skip, lihat K4)

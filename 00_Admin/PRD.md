@@ -1,0 +1,189 @@
+# PRD — Monthly Budgeting (Kalkulator Budget Bulanan)
+
+11 Des 2026 · Versi 0.1 (draf awal, belum dikunci)
+
+## Ringkasan dan tujuan
+
+Monthly Budgeting adalah web kecil untuk menyusun alokasi uang saku bulanan. Pengguna memasukkan pos-pos pengeluaran (pokok, sampingan, tabungan) beserta nominalnya, lalu hasilnya tampil sebagai "struk belanja" yang bisa dipakai sebagai panduan membagi uang selama satu bulan. Web ini ditayangkan lewat GitHub Pages.
+
+Ini proyek **for fun**, bukan proyek yang harus selesai cepat. Tujuannya:
+
+- Melatih logika pemrograman.
+- Membiasakan alur kerja GitHub (repo, branch, commit, issue, deploy).
+- Menambah isi portofolio.
+- Mengisi waktu luang, sebagai selingan dari skripsi.
+
+Bukan tujuan: membangun karier atau roadmap web developer.
+
+- **Nama kerja:** Monthly Budgeting.
+- **Pengguna:** pemilik proyek sendiri (mahasiswa dengan uang saku bulanan).
+- **Hasil akhir:** situs yang tayang di GitHub Pages, repo GitHub yang rapi, dan README yang layak untuk portofolio.
+
+## Contoh gambaran struk
+
+```
+================================
+      RENCANA BULAN INI
+      Desember 2026
+================================
+POKOK
+  Kos                 Rp 900.000
+  Makan (31 x 20.000) Rp 620.000
+SAMPINGAN
+  Entertainment       Rp 200.000
+TABUNGAN
+  Tabungan            Rp 300.000
+--------------------------------
+TOTAL ALOKASI       Rp 2.020.000
+================================
+```
+
+Contoh di atas hanya gambaran bentuk. Angka dan tampilan akhir diputuskan saat Iterasi 1.
+
+## Cara kerja proyek
+
+Metodologi: **Agile solo ala Kanban**, versi ringan.
+
+- Pekerjaan dipecah jadi iterasi kecil (Iterasi 0 sampai 4, lalu v2.0).
+- Satu tugas = satu GitHub Issue = satu cabang (branch), cukup kecil untuk selesai dalam 1 sampai 2 jam.
+- Papan GitHub Projects: To do, Doing, Done.
+- Tiap iterasi punya kriteria "selesai kalau" yang ditulis **sebelum** mulai.
+- Tidak ada tenggat keras. Boleh libur kalau skripsi sedang padat.
+
+Tidak dipakai: Waterfall (terlalu kaku), CRISP-DM (untuk proyek data mining), Scrum penuh (terlalu banyak ritual untuk satu orang).
+
+## Struktur folder
+
+Folder proyek ini sekaligus akar repo GitHub. Penomorannya mengikuti kebiasaan pada proyek skripsi pemilik, disesuaikan dengan kebutuhan proyek ini.
+
+```
+Monthly Budgeting/
+├── README.md          (dibuat di Iterasi 0)
+├── .github/workflows/ (otomatisasi deploy; harus di akar repo, dibuat di Iterasi 0)
+├── 00_Admin/          PRD, roadmap, catatan keputusan
+├── 01_Kode/           aplikasi Svelte
+├── 02_Desain/         sketsa tampilan struk, referensi, tangkapan layar untuk README
+└── 99_Arsip/          berkas yang tidak terpakai lagi
+```
+
+Aturan: berkas yang sudah tidak dipakai tidak dihapus, tapi dipindah ke `99_Arsip`. Folder tidak ditambah kecuali ada kebutuhan nyata, dan penambahannya dicatat di catatan keputusan.
+
+## Ruang lingkup
+
+**Masuk (v1):**
+
+- Input pos pengeluaran: nama, nominal, kategori.
+- Total per kategori dan total keseluruhan.
+- Output bergaya struk belanja.
+- Data tersimpan di browser.
+- Template bulanan.
+- Export struk jadi gambar atau PDF.
+- Target tabungan.
+- Deploy ke GitHub Pages.
+
+**Rencana v2.0 (dikerjakan setelah ide utama selesai):**
+
+- Sisa uang saku.
+- Persentase tiap pos.
+- Peringatan kalau alokasi melebihi uang saku.
+
+**Tidak masuk:**
+
+- Login, akun, backend, dan database.
+- Tracking pengeluaran harian secara real-time (di-skip, dianggap terlalu jauh).
+- Sinkronisasi data antar perangkat.
+- Aplikasi mobile.
+
+## Kebutuhan
+
+Setiap kebutuhan punya bukti selesai yang bisa dicek.
+
+### Iterasi 0: Kerangka dan deploy
+
+| ID    | Yang harus bisa                                   | Bukti selesai                              |
+| ----- | ------------------------------------------------- | ------------------------------------------ |
+| I0-01 | Repo GitHub dibuat dan terhubung dengan folder lokal | Repo ada, commit pertama masuk             |
+| I0-02 | Proyek Svelte berjalan di komputer sendiri        | Halaman "Hello" tampil di server lokal     |
+| I0-03 | Halaman itu tayang di GitHub Pages                | Link publik bisa dibuka                    |
+| I0-04 | Papan GitHub Projects dan Issue Iterasi 1 dibuat  | Papan dan daftar issue ada                 |
+
+### Iterasi 1: MVP
+
+| ID    | Yang harus bisa                                                         | Bukti selesai                                    |
+| ----- | ----------------------------------------------------------------------- | ------------------------------------------------ |
+| I1-01 | Menambah pos: nama, nominal (Rp), kategori (pokok / sampingan / tabungan) | Pos baru muncul di daftar                        |
+| I1-02 | Mengubah dan menghapus pos                                              | Perubahan langsung terlihat                      |
+| I1-03 | Pos bisa bernilai per bulan atau per hari. Untuk pos per hari, nominal dikali jumlah hari bulan yang dipilih (otomatis; Februari 28, tahun kabisat 29) | Contoh "makan per hari" di Februari dan Januari menghasilkan total benar |
+| I1-07 | Memilih bulan dan tahun rencana; jumlah harinya mengikuti kalender | Ganti bulan, jumlah hari dan total ikut berubah |
+| I1-04 | Total per kategori dan total keseluruhan dihitung otomatis              | Angka cocok dengan hitungan manual               |
+| I1-05 | Tampilan struk: font monospace, garis putus-putus, subtotal, total, bulan | Tangkapan layar struk                            |
+| I1-06 | Nominal tampil dalam format Rupiah                                      | Contoh: Rp 1.250.000                             |
+
+### Iterasi 2: Simpan data
+
+| ID    | Yang harus bisa                                   | Bukti selesai                        |
+| ----- | ------------------------------------------------- | ------------------------------------ |
+| I2-01 | Data tersimpan di browser dan tidak hilang saat halaman dimuat ulang | Muat ulang, data tetap ada |
+| I2-02 | Rencana disimpan per bulan                        | Bulan berbeda punya rencana berbeda  |
+| I2-03 | Membuat rencana bulan baru dari template atau bulan lalu | Rencana baru terisi otomatis  |
+
+### Iterasi 3: Export dan tabungan
+
+| ID    | Yang harus bisa                                    | Bukti selesai                         |
+| ----- | -------------------------------------------------- | ------------------------------------- |
+| I3-01 | Mengunduh struk sebagai gambar atau PDF            | Berkas hasil unduhan bisa dibuka      |
+| I3-02 | Menetapkan target tabungan dan melihat progresnya  | Target dan progres tampil di struk    |
+
+### Iterasi 4: Polish
+
+| ID    | Yang harus bisa                                    | Bukti selesai                          |
+| ----- | -------------------------------------------------- | -------------------------------------- |
+| I4-01 | Tampilan nyaman di HP dan laptop                   | Dicek di dua ukuran layar              |
+| I4-02 | README lengkap dengan tangkapan layar dan link demo | README terisi                          |
+
+### v2.0
+
+| ID    | Yang harus bisa                                    | Bukti selesai                          |
+| ----- | -------------------------------------------------- | -------------------------------------- |
+| V2-01 | Memasukkan uang saku dan menghitung sisanya        | Sisa tampil di struk                   |
+| V2-02 | Persentase tiap pos terhadap uang saku             | Persentase tampil dan jumlahnya masuk akal |
+| V2-03 | Peringatan kalau total alokasi melebihi uang saku  | Peringatan muncul saat melebihi        |
+
+## Alat dan teknologi
+
+| Lapisan   | Pilihan                     | Alasan                                          |
+| --------- | --------------------------- | ----------------------------------------------- |
+| Framework | Svelte                      | Sedikit kode, mudah dibaca, cepat dipelajari    |
+| Hosting   | GitHub Pages                | Gratis, statis, cocok tanpa backend             |
+| Penyimpanan data | Browser (localStorage) | Tanpa backend dan database                      |
+| Kerja     | GitHub Issues dan Projects  | Sekaligus latihan kebiasaan GitHub              |
+
+Detail teknis (misalnya alat build dan cara deploy) diputuskan di Iterasi 0 dan dicatat di catatan keputusan.
+
+## Risiko
+
+| Risiko                                             | Dampak                         | Penanganan                                           |
+| -------------------------------------------------- | ------------------------------ | ---------------------------------------------------- |
+| Waktu bentrok dengan skripsi                       | Proyek mandek                  | Tugas kecil, tanpa tenggat keras, boleh libur        |
+| Fitur terus bertambah (scope creep)                | Tidak ada yang selesai         | Ide baru masuk catatan keputusan, dikerjakan setelah iterasi berjalan |
+| Pengaturan deploy ke GitHub Pages membingungkan    | Frustrasi di awal              | Deploy kerangka kosong lebih dulu (Iterasi 0)        |
+| Data di browser hilang kalau cache dihapus         | Rencana bulanan hilang         | Dicatat sebagai batasan; opsi cadangan dibahas di Iterasi 2 |
+
+## Kriteria selesai
+
+Sebuah iterasi dianggap selesai kalau semua butirnya tercentang di roadmap, bukti selesainya ada, dan perubahan konsep sudah dicatat di `catatan_keputusan.md`.
+
+Proyek v1 dianggap selesai kalau pemilik bisa menyusun alokasi satu bulan penuh dan memakai struknya sebagai panduan.
+
+## Catatan untuk Claude yang mengerjakan proyek ini
+
+Tujuan proyek adalah **belajar dan bersenang-senang**, jadi pemilik harus paham apa yang dikerjakan.
+
+1. Baca `PRD.md`, `ROADMAP.md`, dan `catatan_keputusan.md` di folder `00_Admin`. Tanyakan posisi terakhir: iterasi mana dan butir mana. Kode aplikasi ada di `01_Kode`.
+2. **Jangan langsung eksekusi.** Jelaskan dulu apa yang akan dibuat dan kenapa, tunggu persetujuan, baru kerjakan.
+3. Kerjakan satu iterasi sekali, urut dari Iterasi 0. Jangan melompat tanpa mengingatkan dampaknya.
+4. Belajar bertahap: jelaskan dengan bahasa sederhana, langkah kecil, dan beri ruang agar pemilik mencoba sendiri bagian logikanya.
+5. Jangan menambah pekerjaan di luar PRD tanpa bertanya.
+6. **Setiap keputusan, terutama perubahan konsep, dicatat di `catatan_keputusan.md`.** Jangan menghapus baris lama; kalau berubah, ubah kolom Status dan tambah baris di Riwayat perubahan.
+7. Commit ke GitHub memakai identitas git pemilik, tanpa trailer `Co-Authored-By` Claude, kecuali pemilik meminta sebaliknya.
+8. Jangan bilang sesuatu berhasil sebelum dijalankan dan dicek.
