@@ -115,11 +115,12 @@ Setiap kebutuhan punya bukti selesai yang bisa dicek.
 | ----- | ----------------------------------------------------------------------- | ------------------------------------------------ |
 | I1-01 | Menambah pos: nama, nominal (Rp), kategori (pokok / sampingan / tabungan) | Pos baru muncul di daftar                        |
 | I1-02 | Mengubah dan menghapus pos                                              | Perubahan langsung terlihat                      |
-| I1-03 | Pos bisa bernilai per bulan atau per hari. Untuk pos per hari, nominal dikali jumlah hari bulan yang dipilih (otomatis; Februari 28, tahun kabisat 29) | Contoh "makan per hari" di Februari dan Januari menghasilkan total benar |
-| I1-07 | Memilih bulan dan tahun rencana; jumlah harinya mengikuti kalender | Ganti bulan, jumlah hari dan total ikut berubah |
-| I1-04 | Total per kategori dan total keseluruhan dihitung otomatis              | Angka cocok dengan hitungan manual               |
-| I1-05 | Tampilan struk: font monospace, garis putus-putus, subtotal, total, bulan | Tangkapan layar struk                            |
-| I1-06 | Nominal tampil dalam format Rupiah                                      | Contoh: Rp 1.250.000                             |
+| I1-03 | Menolak pos dengan nama yang sama; "Makan" dan "makan" dianggap sama. Saat Ubah, pos tidak dibandingkan dengan dirinya sendiri | Menambah "makan" setelah "Makan" ditolak dengan pesan "Nama pos sudah ada"; mengubah pos tanpa mengganti nama tetap bisa disimpan |
+| I1-04 | Pos bisa bernilai per bulan atau per hari. Untuk pos per hari, nominal dikali jumlah hari bulan yang dipilih (otomatis; Februari 28, tahun kabisat 29) | Contoh "makan per hari" di Februari dan Januari menghasilkan total benar |
+| I1-05 | Memilih bulan dan tahun rencana; jumlah harinya mengikuti kalender | Ganti bulan, jumlah hari dan total ikut berubah |
+| I1-06 | Total per kategori dan total keseluruhan dihitung otomatis              | Angka cocok dengan hitungan manual               |
+| I1-07 | Nominal tampil dalam format Rupiah                                      | Contoh: Rp 1.250.000                             |
+| I1-08 | Tampilan struk: font monospace, garis putus-putus, subtotal, total, bulan | Tangkapan layar struk                            |
 
 ### Iterasi 2: Simpan data
 
