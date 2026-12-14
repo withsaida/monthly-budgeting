@@ -2,7 +2,7 @@
 
 Satu iterasi dianggap **selesai** kalau: semua butirnya tercentang, bukti selesainya ada, dan perubahan konsep sudah dicatat di `catatan_keputusan.md`.
 
-Cara pakai: setelah satu butir selesai, ubah `[ ]` jadi `[x]`. Kalau butir sudah dikerjakan tapi harus diulang, beri tanda 🔁 di depannya dan catat di **Catatan perubahan** di bawah. Jangan dihapus.
+Cara pakai: setelah satu butir selesai, ubah `[ ]` jadi `[x]`. Kalau butir sudah dikerjakan tapi harus diulang, beri tanda 🔁 di depannya. Butir yang dipindah atau tidak jadi dikerjakan boleh dihapus dan nomornya dirapikan, asal perubahannya dicatat di `catatan_keputusan.md` (K26).
 
 Kode seperti `I1-03` adalah nomor kebutuhan. Penjelasan lengkapnya ada di `PRD.md`.
 
@@ -10,28 +10,27 @@ Kode seperti `I1-03` adalah nomor kebutuhan. Penjelasan lengkapnya ada di `PRD.m
 
 | Iterasi | Isi singkat                              | Status   |
 | ------- | ---------------------------------------- | -------- |
-| 0       | Dokumen, repo, kerangka Svelte, deploy   | 🟨 Sedang |
+| 0       | Dokumen, repo, kerangka Svelte lokal     | 🟨 Sedang |
 | 1       | MVP: input pos, total, tampilan struk    | ⬜ Belum |
 | 2       | Simpan data dan template bulanan         | ⬜ Belum |
 | 3       | Export gambar/PDF dan target tabungan    | ⬜ Belum |
-| 4       | Polish tampilan dan README               | ⬜ Belum |
+| 4       | Polish, build lokal, deploy (garis finis) | ⬜ Belum |
 | v2.0    | Sisa uang saku, persentase, peringatan   | ⬜ Belum |
 
 Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulang
 
 ---
 
-## Iterasi 0 — Dokumen, repo, kerangka, deploy
+## Iterasi 0 — Dokumen, repo, kerangka Svelte lokal
 
 - [x] Folder proyek dan tiga dokumen awal dibuat (PRD, roadmap, catatan keputusan)
 - [x] Struktur folder dibuat: `00_Admin`, `01_Kode`, `02_Desain`, `99_Arsip` (K13)
-- [ ] Hal yang masih terbuka di catatan keputusan (bagian B) dijawab: nama repo, tempat membangun, dan seterusnya
+- [x] Hal yang masih terbuka di catatan keputusan (bagian B) dijawab (P1 sampai P11 selesai; bagian B kosong)
 - [x] I0-01 Repo GitHub dibuat dan terhubung dengan folder lokal (`withsaida/monthly-budgeting`, private; commit pertama terkirim 14 Des 2026)
 - [ ] I0-02 Proyek Svelte berjalan di komputer sendiri
-- [ ] I0-03 Halaman "Hello" tayang di GitHub Pages (repo diubah ke publik dulu, K17)
-- [ ] I0-04 Papan GitHub Projects dan Issue Iterasi 1 dibuat
+- [ ] I0-03 Papan GitHub Projects dan Issue Iterasi 1 dibuat
 
-**Selesai kalau:** link GitHub Pages bisa dibuka dan papan tugas Iterasi 1 sudah ada.
+**Selesai kalau:** Svelte berjalan di localhost dan papan tugas Iterasi 1 sudah ada.
 
 **Catatan belajar:** _isi sendiri_
 
@@ -72,8 +71,10 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 
 - [ ] I4-01 Tampilan nyaman di HP dan laptop
 - [ ] I4-02 README dengan tangkapan layar dan link demo
+- [ ] I4-03 `npm run build` berhasil di komputer sendiri
+- [ ] I4-04 Repo diubah ke publik dan situs tayang di GitHub Pages (garis finis)
 
-**Selesai kalau:** repo siap ditunjukkan sebagai portofolio.
+**Selesai kalau:** repo siap ditunjukkan sebagai portofolio dan situs tayang di GitHub Pages.
 
 **Catatan belajar:** _isi sendiri_
 
@@ -96,8 +97,9 @@ Catat setiap kali kamu mundur, mengulang butir, atau mengubah konsep. Satu baris
 | Tanggal     | Dari | Ke  | Butir yang terdampak | Alasan                                         |
 | ----------- | ---- | --- | -------------------- | ---------------------------------------------- |
 | 11 Des 2026 | -    | I0  | Dokumen awal         | PRD, roadmap, dan catatan keputusan pertama dibuat |
+| 14 Des 2026 | I0   | I4  | I4-03, I4-04 | Deploy ke GitHub Pages dipindah dari Iterasi 0 ke Iterasi 4 sebagai garis finis; cek `npm run build` ditambah sebelum deploy (K24) |
 | 14 Des 2026 | I0   | I0  | I0-01 | Selesai: repo dibuat, folder lokal dihubungkan, commit pertama di-push ke GitHub |
-| 14 Des 2026 | I0   | I0  | I0-01, I0-03 | Repo dibuat private dulu, publik sebelum deploy (K17); Git dan identitas sudah siap (K18); folder dipindah ke luar OneDrive (K19) |
+| 14 Des 2026 | I0   | I0  | I0-01, I4-04 | Repo dibuat private dulu, publik sebelum deploy (K17); Git dan identitas sudah siap (K18); folder dipindah ke luar OneDrive (K19) |
 | 11 Des 2026 | I0   | I0  | Struktur folder, I1-03, I1-07 | Folder `docs` diganti `00_Admin` dan ditambah `01_Kode`, `02_Desain`, `99_Arsip` (K13); jumlah hari pos per hari otomatis dari bulan terpilih, maka I1-07 ditambah (K14) |
 
 ## Ide di luar rencana (parkir dulu)

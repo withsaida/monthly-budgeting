@@ -47,6 +47,7 @@ Metodologi: **Agile solo ala Kanban**, versi ringan.
 - Pekerjaan dipecah jadi iterasi kecil (Iterasi 0 sampai 4, lalu v2.0).
 - Satu tugas = satu GitHub Issue = satu cabang (branch), cukup kecil untuk selesai dalam 1 sampai 2 jam.
 - Papan GitHub Projects: To do, Doing, Done.
+- Commit tiap satu butir roadmap selesai; push tiap iterasi selesai (dan di akhir sesi kalau berhenti di tengah iterasi), lihat K31.
 - Tiap iterasi punya kriteria "selesai kalau" yang ditulis **sebelum** mulai.
 - Tidak ada tenggat keras. Boleh libur kalau skripsi sedang padat.
 
@@ -72,13 +73,14 @@ Aturan: berkas yang sudah tidak dipakai tidak dihapus, tapi dipindah ke `99_Arsi
 
 **Masuk (v1):**
 
-- Input pos pengeluaran: nama, nominal, kategori.
+- Input pos pengeluaran: nama, nominal, kategori (tiga saja untuk MVP: pokok, sampingan, tabungan; penambahan dibahas setelah MVP selesai).
 - Total per kategori dan total keseluruhan.
 - Output bergaya struk belanja.
 - Data tersimpan di browser.
 - Template bulanan.
 - Export struk jadi gambar atau PDF.
 - Target tabungan.
+- Antarmuka berbahasa Indonesia dengan mata uang Rupiah.
 - Deploy ke GitHub Pages.
 
 **Rencana v2.0 (dikerjakan setelah ide utama selesai):**
@@ -93,6 +95,7 @@ Aturan: berkas yang sudah tidak dipakai tidak dihapus, tapi dipindah ke `99_Arsi
 - Tracking pengeluaran harian secara real-time (di-skip, dianggap terlalu jauh).
 - Sinkronisasi data antar perangkat.
 - Aplikasi mobile.
+- Kategori tambahan di luar tiga kategori MVP (dibahas setelah MVP selesai).
 
 ## Kebutuhan
 
@@ -103,9 +106,8 @@ Setiap kebutuhan punya bukti selesai yang bisa dicek.
 | ID    | Yang harus bisa                                   | Bukti selesai                              |
 | ----- | ------------------------------------------------- | ------------------------------------------ |
 | I0-01 | Repo GitHub dibuat dan terhubung dengan folder lokal | Repo ada, commit pertama masuk             |
-| I0-02 | Proyek Svelte berjalan di komputer sendiri        | Halaman "Hello" tampil di server lokal     |
-| I0-03 | Halaman itu tayang di GitHub Pages                | Link publik bisa dibuka                    |
-| I0-04 | Papan GitHub Projects dan Issue Iterasi 1 dibuat  | Papan dan daftar issue ada                 |
+| I0-02 | Proyek Svelte (dengan Vite, JavaScript biasa) berjalan di komputer sendiri | Halaman "Hello" tampil di localhost       |
+| I0-03 | Papan GitHub Projects dan Issue Iterasi 1 dibuat  | Papan dan daftar issue ada                 |
 
 ### Iterasi 1: MVP
 
@@ -140,6 +142,8 @@ Setiap kebutuhan punya bukti selesai yang bisa dicek.
 | ----- | -------------------------------------------------- | -------------------------------------- |
 | I4-01 | Tampilan nyaman di HP dan laptop                   | Dicek di dua ukuran layar              |
 | I4-02 | README lengkap dengan tangkapan layar dan link demo | README terisi                          |
+| I4-03 | `npm run build` berhasil di komputer sendiri       | Folder `dist` terbentuk tanpa error    |
+| I4-04 | Repo diubah ke publik dan situs tayang di GitHub Pages (garis finis) | Link publik bisa dibuka |
 
 ### v2.0
 
@@ -153,7 +157,7 @@ Setiap kebutuhan punya bukti selesai yang bisa dicek.
 
 | Lapisan   | Pilihan                     | Alasan                                          |
 | --------- | --------------------------- | ----------------------------------------------- |
-| Framework | Svelte                      | Sedikit kode, mudah dibaca, cepat dipelajari    |
+| Framework | Svelte + Vite, JavaScript biasa | Sedikit kode, mudah dibaca, cepat dipelajari |
 | Hosting   | GitHub Pages                | Gratis, statis, cocok tanpa backend             |
 | Penyimpanan data | Browser (localStorage) | Tanpa backend dan database                      |
 | Kerja     | GitHub Issues dan Projects  | Sekaligus latihan kebiasaan GitHub              |
@@ -166,7 +170,7 @@ Detail teknis (misalnya alat build dan cara deploy) diputuskan di Iterasi 0 dan 
 | -------------------------------------------------- | ------------------------------ | ---------------------------------------------------- |
 | Waktu bentrok dengan skripsi                       | Proyek mandek                  | Tugas kecil, tanpa tenggat keras, boleh libur        |
 | Fitur terus bertambah (scope creep)                | Tidak ada yang selesai         | Ide baru masuk catatan keputusan, dikerjakan setelah iterasi berjalan |
-| Pengaturan deploy ke GitHub Pages membingungkan    | Frustrasi di awal              | Deploy kerangka kosong lebih dulu (Iterasi 0)        |
+| Pengaturan deploy ke GitHub Pages membingungkan    | Masalah baru ketahuan di akhir | `npm run build` dicek di laptop sebelum deploy (I4-03); deploy sebagai butir terakhir (K24) |
 | Data di browser hilang kalau cache dihapus         | Rencana bulanan hilang         | Dicatat sebagai batasan; opsi cadangan dibahas di Iterasi 2 |
 
 ## Kriteria selesai
@@ -179,11 +183,13 @@ Proyek v1 dianggap selesai kalau pemilik bisa menyusun alokasi satu bulan penuh 
 
 Tujuan proyek adalah **belajar dan bersenang-senang**, jadi pemilik harus paham apa yang dikerjakan.
 
+**Peran Claude:** pendamping, bertindak sebagai mentor dan tools. Pemilik adalah murid yang sedang belajar. Claude boleh memberi arahan, tantangan, dan penjelasan terhadap hal yang ditanyakan pemilik (K29).
+
 1. Baca `PRD.md`, `ROADMAP.md`, dan `catatan_keputusan.md` di folder `00_Admin`. Tanyakan posisi terakhir: iterasi mana dan butir mana. Kode aplikasi ada di `01_Kode`.
 2. **Jangan langsung eksekusi.** Jelaskan dulu apa yang akan dibuat dan kenapa, tunggu persetujuan, baru kerjakan.
 3. Kerjakan satu iterasi sekali, urut dari Iterasi 0. Jangan melompat tanpa mengingatkan dampaknya.
 4. Belajar bertahap: jelaskan dengan bahasa sederhana, langkah kecil, dan beri ruang agar pemilik mencoba sendiri bagian logikanya.
 5. Jangan menambah pekerjaan di luar PRD tanpa bertanya.
-6. **Setiap keputusan, terutama perubahan konsep, dicatat di `catatan_keputusan.md`.** Jangan menghapus baris lama; kalau berubah, ubah kolom Status dan tambah baris di Riwayat perubahan.
+6. **Setiap keputusan, terutama perubahan konsep, dicatat di `catatan_keputusan.md`.** Baris yang sudah tidak berlaku boleh diganti atau dihapus, asal perubahannya tercatat di bagian Riwayat perubahan (K26).
 7. Commit ke GitHub memakai identitas git pemilik, tanpa trailer `Co-Authored-By` Claude, kecuali pemilik meminta sebaliknya.
 8. Jangan bilang sesuatu berhasil sebelum dijalankan dan dicek.
