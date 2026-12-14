@@ -11,7 +11,7 @@ Kode seperti `I1-03` adalah nomor kebutuhan. Penjelasan lengkapnya ada di `PRD.m
 | Iterasi | Isi singkat                               | Status     |
 | ------- | ----------------------------------------- | ---------- |
 | 0       | Dokumen, repo, kerangka Svelte lokal      | ✅ Selesai |
-| 1       | MVP: input pos, total, tampilan struk     | ⬜ Belum   |
+| 1       | MVP: input pos, total, tampilan struk     | 🟨 Sedang dikerjakan |
 | 2       | Simpan data dan template bulanan          | ⬜ Belum   |
 | 3       | Export gambar/PDF dan target tabungan     | ⬜ Belum   |
 | 4       | Polish, build lokal, deploy (garis finis) | ⬜ Belum   |
@@ -39,8 +39,8 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 - [x] I1-01 Menambah pos (nama, nominal, kategori)
 - [x] I1-02 Mengubah dan menghapus pos
 - [x] I1-03 Tolak pos dengan nama yang sama (huruf besar atau kecil dianggap sama)
-- [ ] I1-04 Pos per bulan atau per hari (nominal dikali jumlah hari bulan terpilih, otomatis)
-- [ ] I1-05 Memilih bulan dan tahun rencana
+- [ ] I1-04 Memilih bulan dan tahun rencana
+- [ ] I1-05 Satuan pos: tiap hari (dikali jumlah hari bulan terpilih, otomatis) atau per kali (dikali jumlah kali yang diketik)
 - [ ] I1-06 Total per kategori dan total keseluruhan
 - [ ] I1-07 Format Rupiah
 - [ ] I1-08 Tampilan struk belanja
@@ -103,9 +103,11 @@ Catat setiap kali kamu mundur, mengulang butir, atau mengubah konsep. Satu baris
 | 14 Des 2026 | I0   | I0  | I0-02                         | Selesai: kerangka Svelte + Vite (JavaScript) dibuat di `01_Kode`, halaman bawaan tampil di `localhost:5173`                                                              |
 | 14 Des 2026 | I0   | I0  | I0-03                         | Selesai: papan GitHub Projects dibuat, 7 Issue Iterasi 1 dibuat dan masuk kolom Todo; Iterasi 0 selesai (K32)                                                            |
 | 14 Des 2026 | I0   | I0  | I0-01, I4-04                  | Repo dibuat private dulu, publik sebelum deploy (K17); Git dan identitas sudah siap (K18); folder dipindah ke luar OneDrive (K19)                                        |
-| 11 Des 2026 | I0   | I0  | Struktur folder, I1-04, I1-05 | Folder `docs` diganti `00_Admin` dan ditambah `01_Kode`, `02_Desain`, `99_Arsip` (K13); jumlah hari pos per hari otomatis dari bulan terpilih, maka I1-07 ditambah (K14) |
+| 11 Des 2026 | I0   | I0  | Struktur folder, I1-04, I1-05 | Folder `docs` diganti `00_Admin` dan ditambah `01_Kode`, `02_Desain`, `99_Arsip` (K13); jumlah hari pos per hari otomatis dari bulan terpilih, maka I1-04 ditambah (K14) |
 | 14 Des 2026 | I1   | I1  | I1-03                         | Ditambahkan: ide "tolak pos bernama sama" dijadikan butir roadmap (K34) |
 | 14 Des 2026 | I1   | I1  | I1-03 sampai I1-08            | Penomoran ulang butir Iterasi 1 agar sejajar dengan urutan kerja (K35)                                                                                                    |
+| 14 Des 2026 | I1   | I1  | I1-04, I1-05                  | Posisi ditukar: pilih bulan dan tahun menjadi I1-04, pos per bulan atau per hari menjadi I1-05, karena pos per hari butuh bulan terpilih (K36)                            |
+| 15 Des 2026 | I1   | I1  | I1-04, I1-05                  | I1-04: bukti selesai hanya jumlah hari yang berubah (K37). I1-05: pos memakai satuan tiap hari atau per kali, bukan per bulan atau per hari (K38)                         |
 
 ## Ide di luar rencana (parkir dulu)
 
