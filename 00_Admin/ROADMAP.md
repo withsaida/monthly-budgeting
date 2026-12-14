@@ -8,14 +8,14 @@ Kode seperti `I1-03` adalah nomor kebutuhan. Penjelasan lengkapnya ada di `PRD.m
 
 ## Progress
 
-| Iterasi | Isi singkat                              | Status   |
-| ------- | ---------------------------------------- | -------- |
-| 0       | Dokumen, repo, kerangka Svelte lokal     | ✅ Selesai |
-| 1       | MVP: input pos, total, tampilan struk    | ⬜ Belum |
-| 2       | Simpan data dan template bulanan         | ⬜ Belum |
-| 3       | Export gambar/PDF dan target tabungan    | ⬜ Belum |
-| 4       | Polish, build lokal, deploy (garis finis) | ⬜ Belum |
-| v2.0    | Sisa uang saku, persentase, peringatan   | ⬜ Belum |
+| Iterasi | Isi singkat                               | Status     |
+| ------- | ----------------------------------------- | ---------- |
+| 0       | Dokumen, repo, kerangka Svelte lokal      | ✅ Selesai |
+| 1       | MVP: input pos, total, tampilan struk     | ⬜ Belum   |
+| 2       | Simpan data dan template bulanan          | ⬜ Belum   |
+| 3       | Export gambar/PDF dan target tabungan     | ⬜ Belum   |
+| 4       | Polish, build lokal, deploy (garis finis) | ⬜ Belum   |
+| v2.0    | Sisa uang saku, persentase, peringatan    | ⬜ Belum   |
 
 Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulang
 
@@ -36,7 +36,7 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 
 ## Iterasi 1 — MVP
 
-- [ ] I1-01 Menambah pos (nama, nominal, kategori)
+- [x] I1-01 Menambah pos (nama, nominal, kategori)
 - [ ] I1-02 Mengubah dan menghapus pos
 - [ ] I1-03 Pos per bulan atau per hari (nominal dikali jumlah hari bulan terpilih, otomatis)
 - [ ] I1-07 Memilih bulan dan tahun rencana
@@ -94,14 +94,14 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 
 Catat setiap kali kamu mundur, mengulang butir, atau mengubah konsep. Satu baris per kejadian. Alasan lengkapnya ada di `catatan_keputusan.md`.
 
-| Tanggal     | Dari | Ke  | Butir yang terdampak | Alasan                                         |
-| ----------- | ---- | --- | -------------------- | ---------------------------------------------- |
-| 11 Des 2026 | -    | I0  | Dokumen awal         | PRD, roadmap, dan catatan keputusan pertama dibuat |
-| 14 Des 2026 | I0   | I4  | I4-03, I4-04 | Deploy ke GitHub Pages dipindah dari Iterasi 0 ke Iterasi 4 sebagai garis finis; cek `npm run build` ditambah sebelum deploy (K24) |
-| 14 Des 2026 | I0   | I0  | I0-01 | Selesai: repo dibuat, folder lokal dihubungkan, commit pertama di-push ke GitHub |
-| 14 Des 2026 | I0   | I0  | I0-02 | Selesai: kerangka Svelte + Vite (JavaScript) dibuat di `01_Kode`, halaman bawaan tampil di `localhost:5173` |
-| 14 Des 2026 | I0   | I0  | I0-03 | Selesai: papan GitHub Projects dibuat, 7 Issue Iterasi 1 dibuat dan masuk kolom Todo; Iterasi 0 selesai (K32) |
-| 14 Des 2026 | I0   | I0  | I0-01, I4-04 | Repo dibuat private dulu, publik sebelum deploy (K17); Git dan identitas sudah siap (K18); folder dipindah ke luar OneDrive (K19) |
+| Tanggal     | Dari | Ke  | Butir yang terdampak          | Alasan                                                                                                                                                                   |
+| ----------- | ---- | --- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 11 Des 2026 | -    | I0  | Dokumen awal                  | PRD, roadmap, dan catatan keputusan pertama dibuat                                                                                                                       |
+| 14 Des 2026 | I0   | I4  | I4-03, I4-04                  | Deploy ke GitHub Pages dipindah dari Iterasi 0 ke Iterasi 4 sebagai garis finis; cek `npm run build` ditambah sebelum deploy (K24)                                       |
+| 14 Des 2026 | I0   | I0  | I0-01                         | Selesai: repo dibuat, folder lokal dihubungkan, commit pertama di-push ke GitHub                                                                                         |
+| 14 Des 2026 | I0   | I0  | I0-02                         | Selesai: kerangka Svelte + Vite (JavaScript) dibuat di `01_Kode`, halaman bawaan tampil di `localhost:5173`                                                              |
+| 14 Des 2026 | I0   | I0  | I0-03                         | Selesai: papan GitHub Projects dibuat, 7 Issue Iterasi 1 dibuat dan masuk kolom Todo; Iterasi 0 selesai (K32)                                                            |
+| 14 Des 2026 | I0   | I0  | I0-01, I4-04                  | Repo dibuat private dulu, publik sebelum deploy (K17); Git dan identitas sudah siap (K18); folder dipindah ke luar OneDrive (K19)                                        |
 | 11 Des 2026 | I0   | I0  | Struktur folder, I1-03, I1-07 | Folder `docs` diganti `00_Admin` dan ditambah `01_Kode`, `02_Desain`, `99_Arsip` (K13); jumlah hari pos per hari otomatis dari bulan terpilih, maka I1-07 ditambah (K14) |
 
 ## Ide di luar rencana (parkir dulu)

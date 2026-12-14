@@ -1,89 +1,57 @@
 <script>
-  import svelteLogo from './assets/svelte.svg'
-  import viteLogo from './assets/vite.svg'
-  import heroImg from './assets/hero.png'
-  import Counter from './lib/Counter.svelte'
+  // $state: nilai yang dipantau Svelte. Kalau berubah, tampilan ikut diperbarui.
+  let nama = $state('')
+  let nominal = $state(null) // null = isian angka masih kosong
+  let kategori = $state('pokok')
+  let pesan = $state('')
+  let daftar = $state([])
+
+  function tambah(event) {
+    event.preventDefault() // cegah browser memuat ulang halaman saat formulir dikirim
+
+    // === BAGIANMU: pengecekan ===
+    if (nama.trim() === ''){
+      pesan = 'Nama pos belum diisi'
+      return
+    }
+
+    if (!(nominal > 0)){
+      pesan = 'Nominal harus lebih dari 0'
+      return
+    }
+
+    daftar.push({ nama: nama.trim(), nominal: nominal, kategori: kategori })
+    pesan = ''
+    nama = ''
+    nominal = null
+  }
 </script>
 
-<section id="center">
-  <div class="hero">
-    <img src={heroImg} class="base" width="170" height="179" alt="" />
-    <img src={svelteLogo} class="framework" alt="Svelte logo" />
-    <img src={viteLogo} class="vite" alt="Vite logo" />
-  </div>
-  <div>
-    <h1>Get started</h1>
-    <p>Edit <code>src/App.svelte</code> and save to test <code>HMR</code></p>
-  </div>
-  <Counter />
-</section>
+<h1>Monthly Budgeting</h1>
 
-<div class="ticks"></div>
+<!-- novalidate: matikan gelembung peringatan bawaan browser, kita pakai pesan sendiri -->
+<form onsubmit={tambah} novalidate>
+  <!-- bind:value: isian dan variabel selalu sama, dua arah -->
+  <label>Nama pos <input type="text" bind:value={nama} /></label>
+  <label>Nominal (Rp) <input type="number" bind:value={nominal} /></label>
+  <label>
+    Kategori
+    <select bind:value={kategori}>
+      <option value="pokok">pokok</option>
+      <option value="sampingan">sampingan</option>
+      <option value="tabungan">tabungan</option>
+    </select>
+  </label>
+  <button type="submit">Tambah</button>
+</form>
 
-<section id="next-steps">
-  <div id="docs">
-    <svg class="icon" role="presentation" aria-hidden="true">
-      <use href="/icons.svg#documentation-icon"></use>
-    </svg>
-    <h2>Documentation</h2>
-    <p>Your questions, answered</p>
-    <ul>
-      <li>
-        <a href="https://vite.dev/" target="_blank" rel="noreferrer">
-          <img class="logo" src={viteLogo} alt="" />
-          Explore Vite
-        </a>
-      </li>
-      <li>
-        <a href="https://svelte.dev/" target="_blank" rel="noreferrer">
-          <img class="button-icon" src={svelteLogo} alt="" />
-          Learn more
-        </a>
-      </li>
-    </ul>
-  </div>
-  <div id="social">
-    <svg class="icon" role="presentation" aria-hidden="true">
-      <use href="/icons.svg#social-icon"></use>
-    </svg>
-    <h2>Connect with us</h2>
-    <p>Join the Vite community</p>
-    <ul>
-      <li>
-        <a href="https://github.com/vitejs/vite" target="_blank" rel="noreferrer">
-          <svg class="button-icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#github-icon"></use>
-          </svg>
-          GitHub
-        </a>
-      </li>
-      <li>
-        <a href="https://chat.vite.dev/" target="_blank" rel="noreferrer">
-          <svg class="button-icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#discord-icon"></use>
-          </svg>
-          Discord
-        </a>
-      </li>
-      <li>
-        <a href="https://x.com/vite_js" target="_blank" rel="noreferrer">
-          <svg class="button-icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#x-icon"></use>
-          </svg>
-          X.com
-        </a>
-      </li>
-      <li>
-        <a href="https://bsky.app/profile/vite.dev" target="_blank" rel="noreferrer">
-          <svg class="button-icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#bluesky-icon"></use>
-          </svg>
-          Bluesky
-        </a>
-      </li>
-    </ul>
-  </div>
-</section>
+{#if pesan}
+  <p>{pesan}</p>
+{/if}
 
-<div class="ticks"></div>
-<section id="spacer"></section>
+<ul>
+  <!-- {#each}: buat satu <li> untuk setiap pos di dalam daftar -->
+  {#each daftar as pos}
+    <li>{pos.nama} - {pos.nominal} - {pos.kategori}</li>
+  {/each}
+</ul>
