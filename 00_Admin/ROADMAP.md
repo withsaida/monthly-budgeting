@@ -26,7 +26,7 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 - [x] Folder proyek dan tiga dokumen awal dibuat (PRD, roadmap, catatan keputusan)
 - [x] Struktur folder dibuat: `00_Admin`, `01_Kode`, `02_Desain`, `99_Arsip` (K13)
 - [ ] Hal yang masih terbuka di catatan keputusan (bagian B) dijawab: nama repo, tempat membangun, dan seterusnya
-- [ ] I0-01 Repo GitHub dibuat dan terhubung dengan folder lokal
+- [x] I0-01 Repo GitHub dibuat dan terhubung dengan folder lokal (`withsaida/monthly-budgeting`, private; commit pertama terkirim 14 Des 2026)
 - [ ] I0-02 Proyek Svelte berjalan di komputer sendiri
 - [ ] I0-03 Halaman "Hello" tayang di GitHub Pages (repo diubah ke publik dulu, K17)
 - [ ] I0-04 Papan GitHub Projects dan Issue Iterasi 1 dibuat
@@ -96,6 +96,7 @@ Catat setiap kali kamu mundur, mengulang butir, atau mengubah konsep. Satu baris
 | Tanggal     | Dari | Ke  | Butir yang terdampak | Alasan                                         |
 | ----------- | ---- | --- | -------------------- | ---------------------------------------------- |
 | 11 Des 2026 | -    | I0  | Dokumen awal         | PRD, roadmap, dan catatan keputusan pertama dibuat |
+| 14 Des 2026 | I0   | I0  | I0-01 | Selesai: repo dibuat, folder lokal dihubungkan, commit pertama di-push ke GitHub |
 | 14 Des 2026 | I0   | I0  | I0-01, I0-03 | Repo dibuat private dulu, publik sebelum deploy (K17); Git dan identitas sudah siap (K18); folder dipindah ke luar OneDrive (K19) |
 | 11 Des 2026 | I0   | I0  | Struktur folder, I1-03, I1-07 | Folder `docs` diganti `00_Admin` dan ditambah `01_Kode`, `02_Desain`, `99_Arsip` (K13); jumlah hari pos per hari otomatis dari bulan terpilih, maka I1-07 ditambah (K14) |
 
