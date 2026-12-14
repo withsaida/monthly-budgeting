@@ -39,8 +39,8 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 - [x] I1-01 Menambah pos (nama, nominal, kategori)
 - [x] I1-02 Mengubah dan menghapus pos
 - [x] I1-03 Tolak pos dengan nama yang sama (huruf besar atau kecil dianggap sama)
-- [ ] I1-04 Memilih bulan dan tahun rencana
-- [ ] I1-05 Satuan pos: tiap hari (dikali jumlah hari bulan terpilih, otomatis) atau per kali (dikali jumlah kali yang diketik)
+- [x] I1-04 Memilih bulan dan tahun rencana
+- [x] I1-05 Satuan pos: tiap hari (dikali jumlah hari bulan terpilih, otomatis) atau per kali (dikali jumlah kali yang diketik)
 - [ ] I1-06 Total per kategori dan total keseluruhan
 - [ ] I1-07 Format Rupiah
 - [ ] I1-08 Tampilan struk belanja
