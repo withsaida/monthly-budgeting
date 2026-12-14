@@ -8,6 +8,24 @@
   let idSedangDiubah = $state(null) // null = mode tambah, angka = sedang mengubah pos itu
   let idBerikutnya = 1 // penghitung id, tidak ditampilkan jadi tidak perlu $state
 
+  // ----- bulan dan tahun rencana (I1-04) -----
+  const namaBulan = [
+    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
+  ]
+  const hariIni = new Date()
+  const tahunSekarang = hariIni.getFullYear()
+  // 7 pilihan: tahun lalu sampai 5 tahun ke depan
+  const daftarTahun = Array.from({ length: 7 }, (_, i) => tahunSekarang - 1 + i)
+
+  let bulan = $state(hariIni.getMonth() + 1) // getMonth() mulai dari 0, jadi ditambah 1
+  let tahun = $state(tahunSekarang)
+
+  // $derived: dihitung ulang otomatis setiap `bulan` atau `tahun` berubah.
+  // Di Date, bulan dihitung dari 0, jadi `bulan` kita (1-12) menunjuk ke bulan BERIKUTNYA.
+  // Hari ke-0 = sehari sebelum tanggal 1 = hari terakhir bulan yang kita pilih.
+  let jumlahHari = $derived(new Date(tahun, bulan, 0).getDate())
+
   function kosongkanFormulir() {
     pesan = ''
     nama = ''
@@ -86,6 +104,26 @@
 </script>
 
 <h1>Monthly Budgeting</h1>
+
+<label>
+  Bulan
+  <select bind:value={bulan}>
+    <!-- i mulai dari 0, sedangkan nomor bulan mulai dari 1 -->
+    {#each namaBulan as namanya, i}
+      <!-- value={...} dengan kurung kurawal: nilainya tetap angka, bukan teks -->
+      <option value={i + 1}>{namanya}</option>
+    {/each}
+  </select>
+</label>
+<label>
+  Tahun
+  <select bind:value={tahun}>
+    {#each daftarTahun as t}
+      <option value={t}>{t}</option>
+    {/each}
+  </select>
+</label>
+<p>{namaBulan[bulan - 1]} {tahun}: {jumlahHari} hari</p>
 
 <!-- novalidate: matikan gelembung peringatan bawaan browser, kita pakai pesan sendiri -->
 <form onsubmit={form} novalidate>
