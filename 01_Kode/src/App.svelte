@@ -3,6 +3,8 @@
   let nama = $state('')
   let nominal = $state(null) // null = isian angka masih kosong
   let kategori = $state('pokok')
+  let satuan = $state('tiap hari') // 'tiap hari' atau 'per kali' (I1-05)
+  let jumlahKali = $state(1) // hanya dipakai kalau satuan = 'per kali'
   let pesan = $state('')
   let daftar = $state([])
   let idSedangDiubah = $state(null) // null = mode tambah, angka = sedang mengubah pos itu
@@ -26,10 +28,20 @@
   // Hari ke-0 = sehari sebelum tanggal 1 = hari terakhir bulan yang kita pilih.
   let jumlahHari = $derived(new Date(tahun, bulan, 0).getDate())
 
+  // total satu pos (I1-05). Dihitung setiap kali ditampilkan, tidak disimpan di data pos,
+  // jadi angkanya ikut berubah saat bulan atau tahun diganti.
+  function totalPos(pos) {
+    if (pos.satuan === 'tiap hari') {
+      return pos.nominal * jumlahHari
+    }
+    return pos.nominal * pos.jumlahKali
+  }
+
   function kosongkanFormulir() {
     pesan = ''
     nama = ''
     nominal = null
+    jumlahKali = 1
   }
 
   // isi formulir dengan data pos yang mau diubah
@@ -38,6 +50,8 @@
     nama = pos.nama
     nominal = pos.nominal
     kategori = pos.kategori
+    satuan = pos.satuan
+    jumlahKali = pos.jumlahKali
     pesan = ''
   }
 
@@ -45,6 +59,7 @@
   function batal() {
     idSedangDiubah = null
     kategori = 'pokok'
+    satuan = 'tiap hari'
     kosongkanFormulir()
   }
 
@@ -74,6 +89,15 @@
       return
     }
 
+    // Jumlah kali hanya dicek untuk 'per kali'. Kolom kosong (null) dan pecahan juga ditolak.
+    if (satuan === 'per kali' && !(Number.isInteger(jumlahKali) && jumlahKali >= 1)) {
+      pesan = 'Jumlah kali harus bilangan bulat minimal 1'
+      return
+    }
+
+    // untuk 'tiap hari', Jumlah kali disimpan sebagai 1 supaya tidak ada angka tersembunyi
+    const kaliDisimpan = satuan === 'per kali' ? jumlahKali : 1
+
     // tolak nama kembar: huruf besar/kecil dan spasi di ujung diabaikan
     const namaBaru = nama.trim().toLowerCase()
     // some: true kalau minimal satu pos memenuhi syarat.
@@ -89,7 +113,14 @@
 
     if (idSedangDiubah === null) {
       // mode tambah
-      daftar.push({ id: idBerikutnya, nama: nama.trim(), nominal: nominal, kategori: kategori })
+      daftar.push({
+        id: idBerikutnya,
+        nama: nama.trim(),
+        nominal: nominal,
+        kategori: kategori,
+        satuan: satuan,
+        jumlahKali: kaliDisimpan,
+      })
       idBerikutnya += 1
       kosongkanFormulir()
     } else {
@@ -98,6 +129,8 @@
       pos.nama = nama.trim()
       pos.nominal = nominal
       pos.kategori = kategori
+      pos.satuan = satuan
+      pos.jumlahKali = kaliDisimpan
       batal() // selesai menyimpan, kembali ke mode tambah
     }
   }
@@ -138,6 +171,17 @@
       <option value="tabungan">tabungan</option>
     </select>
   </label>
+  <label>
+    Satuan
+    <select bind:value={satuan}>
+      <option value="tiap hari">Tiap hari</option>
+      <option value="per kali">Per kali</option>
+    </select>
+  </label>
+  <!-- {#if}: kolom ini hanya ada di halaman kalau satuannya per kali -->
+  {#if satuan === 'per kali'}
+    <label>Jumlah kali <input type="number" bind:value={jumlahKali} /></label>
+  {/if}
   {#if idSedangDiubah === null}
     <button type="submit">Tambah</button>
   {:else}
@@ -155,7 +199,13 @@
   <!-- {#each}: buat satu <li> untuk setiap pos di dalam daftar -->
   {#each daftar as pos (pos.id)}
     <li>
-      {pos.nama} - {pos.nominal} - {pos.kategori}
+      {pos.nama} ({pos.kategori}):
+      {#if pos.satuan === 'tiap hari'}
+        {pos.nominal} x {jumlahHari} hari
+      {:else}
+        {pos.nominal} x {pos.jumlahKali} kali
+      {/if}
+      = {totalPos(pos)}
       <button onclick={() => mulaiUbah(pos)}>Ubah</button>
       <button onclick={() => hapus(pos.id)}>Hapus</button>
     </li>
