@@ -1,6 +1,6 @@
 <script>
-  // import: ambil fungsi formatRupiah dari berkas lib/format.js (I1-07)
-  import { formatRupiah } from './lib/format.js'
+  // import: ambil fungsi-fungsi dari berkas lib/format.js (I1-07, I1-08)
+  import { formatRupiah, formatRibuan, bacaAngka } from './lib/format.js'
 
   // $state: nilai yang dipantau Svelte. Kalau berubah, tampilan ikut diperbarui.
   let nama = $state('')
@@ -62,6 +62,72 @@
 
   // total keseluruhan: celengan yang sama, tapi untuk semua pos di `daftar`
   let totalSemua = $derived(daftar.reduce((celengan, pos) => celengan + totalPos(pos), 0))
+
+  // ----- kolom Nominal bertitik (I1-08) -----
+  const maksDigit = 12 // sampai 999 miliar, masih aman dihitung JavaScript
+
+  // dipanggil setiap kali isi kolom Nominal berubah.
+  // `event` seperti surat laporan kejadian; event.target = kolom yang sedang diketik.
+  function ketikNominal(event) {
+    const kolom = event.target
+    const angka = bacaAngka(kolom.value)
+
+    // Catat posisi kursor SEBELUM teks ditulis ulang. Seperti pembatas buku, tapi patokannya
+    // "sesudah digit ke berapa", bukan "posisi ke berapa", karena titik bisa bertambah atau berkurang.
+    // selectionStart = posisi kursor; slice mengambil teks di kirinya.
+    let digitDiKiri = hitungDigit(kolom.value.slice(0, kolom.selectionStart))
+
+    if (angka !== null && String(angka).length > maksDigit) {
+      pesan = 'Nominal maksimal 12 digit' // ditolak: `nominal` tetap nilai lama
+      // digit yang ditolak tidak jadi masuk, jadi tidak ikut dihitung
+      digitDiKiri -= hitungDigit(kolom.value) - hitungDigit(formatRibuan(nominal))
+    } else {
+      // nol di depan ikut terbuang ("05" jadi "5"), jadi jangan ikut dihitung juga
+      if (angka !== null) {
+        digitDiKiri -= hitungDigit(kolom.value) - String(angka).length
+      }
+      nominal = angka
+    }
+
+    // Tulis ulang teks kolom sendiri. Kalau `nominal` tidak berubah (misalnya yang diketik huruf),
+    // Svelte merasa tidak ada yang perlu diperbarui, jadi hurufnya akan tertinggal di kolom.
+    kolom.value = formatRibuan(nominal)
+
+    // setSelectionRange(awal, akhir): taruh kursor. Awal = akhir berarti tidak ada teks yang diblok.
+    const posisi = posisiSetelahDigit(kolom.value, digitDiKiri)
+    kolom.setSelectionRange(posisi, posisi)
+  }
+
+  // dipanggil SEBELUM ketikan masuk ke kolom, seperti satpam di pintu (K42).
+  // event.data = karakter yang mau masuk.
+  function cegahPecahan(event) {
+    // teks tempelan tidak dicegat: cukup dibersihkan oleh ketikNominal
+    if (event.inputType === 'insertFromPaste') {
+      return
+    }
+    if (event.data === '.' || event.data === ',') {
+      event.preventDefault() // tolak: karakternya tidak jadi masuk
+      pesan = 'Nominal harus bilangan bulat'
+    }
+  }
+
+  // berapa banyak digit di dalam teks (titik dan huruf tidak dihitung)
+  function hitungDigit(teks) {
+    return teks.replace(/\D/g, '').length
+  }
+
+  // cari posisi tepat setelah digit ke-`jumlah`, seperti menghitung anak tangga dan melewati bordesnya (titik)
+  function posisiSetelahDigit(teks, jumlah) {
+    let posisi = 0
+    let terhitung = 0
+    while (posisi < teks.length && terhitung < jumlah) {
+      if (teks[posisi] !== '.') {
+        terhitung += 1
+      }
+      posisi += 1
+    }
+    return posisi
+  }
 
   function kosongkanFormulir() {
     pesan = ''
@@ -188,7 +254,19 @@
 <form onsubmit={form} novalidate>
   <!-- bind:value: isian dan variabel selalu sama, dua arah -->
   <label>Nama pos <input type="text" bind:value={nama} /></label>
-  <label>Nominal (Rp) <input type="number" bind:value={nominal} /></label>
+  <!-- Kolom ini satu arah, tanpa bind: `nominal` -> teks lewat value, ketikan -> `nominal` lewat oninput.
+       Seperti label harga: isinya disalin dari `nominal`, bukan sumber datanya.
+       inputmode="numeric": di ponsel yang muncul papan angka. -->
+  <label>
+    Nominal (Rp)
+    <input
+      type="text"
+      inputmode="numeric"
+      value={formatRibuan(nominal)}
+      onbeforeinput={cegahPecahan}
+      oninput={ketikNominal}
+    />
+  </label>
   <label>
     Kategori
     <select bind:value={kategori}>
