@@ -3,12 +3,13 @@
 
   // $props: pintu masuk data dari luar. Seperti kotak pos komponen ini: App.svelte yang
   // mengisi, Struk.svelte hanya membaca dan menampilkan. Komponen ini tidak menghitung apa pun.
+  //  judul      : judul struk dari hitungan aktif, ditulis biasa; kapital diatur CSS (.kop)
   //  labelBulan : teks seperti "Januari 2026"
   //  kelompok   : [{ kategori, subtotal, pos: [{ nama, rincian, total }] }]
   //  totalSemua : total keseluruhan (angka)
   //  onkembali  : fungsi yang dipanggil saat tombol Kembali diklik
   //  mencetak   : true selama animasi (I1-11); `= false` adalah nilai bawaan kalau tidak diisi
-  let { labelBulan, kelompok, totalSemua, onkembali, mencetak = false } = $props()
+  let { judul = 'Rencana Bulan Ini', labelBulan, kelompok, totalSemua, onkembali, mencetak = false } = $props()
 
   // titik-titik tepi bergerigi (28 gigi) untuk <polygon>, dihitung sekali saja
   const jumlahGigi = 28
@@ -37,7 +38,7 @@
     <div class="pembungkus">
     <!-- class:meluncur: kelas "meluncur" dipasang hanya saat mencetak = true -->
     <div class="kertas" class:meluncur={mencetak}>
-      <p class="kop">RENCANA BULAN INI</p>
+      <p class="kop">{judul}</p>
       <p class="bulan">{labelBulan}</p>
       <div class="ganda"></div>
 
@@ -203,6 +204,8 @@
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 0.06em;
+    text-transform: uppercase; /* huruf kapital diatur di sini, teksnya sendiri ditulis biasa */
+    overflow-wrap: anywhere; /* judul panjang boleh patah baris, lebar kertas tetap */
   }
 
   .bulan {

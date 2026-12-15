@@ -3,46 +3,72 @@
   import { formatRupiah, formatRibuan, bacaAngka } from './lib/format.js'
   // Struk.svelte: komponen kedua. Seperti kartu cetakan terpisah; App hanya menyerahkan datanya.
   import Struk from './lib/Struk.svelte'
+  // simpan.js: baca/tulis localStorage. hitung.js: hitungan hari dan total (juga dipakai Riwayat).
+  import { muat, tulis, buatHitungan, idPosBerikutnya, judulBawaan, maksJudul } from './lib/simpan.js'
+  import { hariDalamBulan, hitungTotalPos, hitungTotalHitungan } from './lib/hitung.js'
+
+  // ----- hitungan: data utama aplikasi (Iterasi 2) -----
+  // `semua` = daftar SEMUA hitungan, `aktifId` = hitungan yang sedang dibuka.
+  // Dimuat dari localStorage sekali saat aplikasi dibuka; muat() tidak pernah error dan
+  // selalu mengembalikan minimal satu hitungan.
+  const awal = muat()
+  let semua = $state(awal.hitungan)
+  let aktifId = $state(awal.aktifId)
+
+  // JAMINAN TIDAK SALING MENIMPA: judul, bulan, tahun, dan daftar pos TIDAK disalin ke variabel
+  // terpisah. Semua dibaca dan diubah langsung lewat `aktif`, yaitu objek hitungan di dalam
+  // `semua` yang id-nya = aktifId. Jadi hanya ada satu salinan data, dan setiap perubahan
+  // otomatis jatuh ke hitungan yang sedang dibuka (tak mungkin masuk ke hitungan lain).
+  let aktif = $derived(semua.find((h) => h.id === aktifId))
 
   // $state: nilai yang dipantau Svelte. Kalau berubah, tampilan ikut diperbarui.
+  // Yang di bawah ini hanya isian formulir sementara, bukan data hitungan.
   let nama = $state('')
   let nominal = $state(null) // null = isian angka masih kosong
   let kategori = $state('pokok')
   let satuan = $state('tiap hari') // 'tiap hari' atau 'per kali' (I1-05)
   let jumlahKali = $state(1) // hanya dipakai kalau satuan = 'per kali'
   let pesan = $state('')
-  let daftar = $state([])
+  let pesanJudul = $state('') // pesan validasi khusus kolom Judul struk
   let idSedangDiubah = $state(null) // null = mode tambah, angka = sedang mengubah pos itu
+  let idKonfirmasiHapus = $state(null) // id hitungan yang sedang ditanya "Yakin hapus?"
+  let penyimpananGagal = $state(false) // true = localStorage tidak tersedia atau penuh
   // halaman yang sedang tampil: 'input', 'cetak' (animasi), atau 'struk' (K46, I1-11).
-  // Seperti saklar tiga posisi, tanpa router.
+  // Seperti saklar tiga posisi, tanpa router. Setelah refresh selalu mulai di 'input' (K46).
   let halaman = $state('input')
-  let idBerikutnya = 1 // penghitung id, tidak ditampilkan jadi tidak perlu $state
+  // penghitung id pos; mulai di atas id terbesar yang sudah ada supaya tidak bentrok.
+  // Tidak ditampilkan jadi tidak perlu $state
+  let idBerikutnya = idPosBerikutnya(awal.hitungan)
+
+  // pos hitungan aktif; untuk MEMBACA saja. Untuk mengubah, tulis lewat aktif.daftar
+  let daftar = $derived(aktif.daftar)
 
   // ----- bulan dan tahun rencana (I1-04) -----
   const namaBulan = [
     'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
     'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
   ]
-  const hariIni = new Date()
-  const tahunSekarang = hariIni.getFullYear()
-  // 7 pilihan: tahun lalu sampai 5 tahun ke depan
-  const daftarTahun = Array.from({ length: 7 }, (_, i) => tahunSekarang - 1 + i)
+  const tahunSekarang = new Date().getFullYear()
+  // 7 pilihan: tahun lalu sampai 5 tahun ke depan. Tahun hitungan aktif ikut dimasukkan
+  // (dan diurutkan), supaya hitungan lama tetap tampil benar di dropdown.
+  let daftarTahun = $derived(
+    [...new Set([...Array.from({ length: 7 }, (_, i) => tahunSekarang - 1 + i), aktif.tahun])].sort(
+      (a, b) => a - b,
+    ),
+  )
 
-  let bulan = $state(hariIni.getMonth() + 1) // getMonth() mulai dari 0, jadi ditambah 1
-  let tahun = $state(tahunSekarang)
-
-  // $derived: dihitung ulang otomatis setiap `bulan` atau `tahun` berubah.
-  // Di Date, bulan dihitung dari 0, jadi `bulan` kita (1-12) menunjuk ke bulan BERIKUTNYA.
-  // Hari ke-0 = sehari sebelum tanggal 1 = hari terakhir bulan yang kita pilih.
-  let jumlahHari = $derived(new Date(tahun, bulan, 0).getDate())
+  // $derived: dihitung ulang otomatis setiap bulan atau tahun hitungan aktif berubah.
+  let jumlahHari = $derived(hariDalamBulan(aktif.bulan, aktif.tahun))
 
   // total satu pos (I1-05). Dihitung setiap kali ditampilkan, tidak disimpan di data pos,
   // jadi angkanya ikut berubah saat bulan atau tahun diganti.
   function totalPos(pos) {
-    if (pos.satuan === 'tiap hari') {
-      return pos.nominal * jumlahHari
-    }
-    return pos.nominal * pos.jumlahKali
+    return hitungTotalPos(pos, jumlahHari)
+  }
+
+  // judul yang dipakai di mana-mana: kalau kosong, pakai judul bawaan (tidak pernah kosong)
+  function judulTampil(hitungan) {
+    return hitungan.judul.trim() || judulBawaan
   }
 
   // ----- total per kategori dan keseluruhan (I1-06) -----
@@ -91,7 +117,121 @@
 
   // ----- data untuk struk (I1-09) -----
   // teks "Januari 2026" untuk kepala struk
-  let labelBulan = $derived(`${namaBulan[bulan - 1]} ${tahun}`)
+  let labelBulan = $derived(`${namaBulan[aktif.bulan - 1]} ${aktif.tahun}`)
+  let judulStruk = $derived(judulTampil(aktif))
+
+  // ----- simpan otomatis (Iterasi 2) -----
+  // "Tanda isi" tiap hitungan (judul, bulan, tahun, pos) pada penyimpanan terakhir.
+  // Dipakai untuk tahu hitungan mana yang BENAR-BENAR berubah, supaya `diubah` hanya
+  // diperbarui untuk hitungan itu. Membuka hitungan lain tidak mengubah `diubah`.
+  const tandaIsi = new Map()
+  const buatTanda = (h) => JSON.stringify([h.judul, h.bulan, h.tahun, h.daftar])
+  for (const h of awal.hitungan) tandaIsi.set(h.id, buatTanda(h)) // data awal dari muat()
+
+  // $effect: jalan sekali di awal, lalu setiap ada data hitungan mana pun yang berubah.
+  // Yang disimpan selalu SELURUH daftar hitungan, tiap hitungan di dalam objeknya sendiri
+  // (per id), jadi isi satu hitungan tidak bisa menggantikan hitungan lain.
+  $effect(() => {
+    const sekarang = Date.now()
+    const idAda = new Set()
+    for (const h of semua) {
+      idAda.add(h.id)
+      const tanda = buatTanda(h)
+      const lama = tandaIsi.get(h.id)
+      // lama === undefined: hitungan baru dibuat (diubah sudah terisi), cukup dicatat
+      if (lama !== undefined && lama !== tanda) {
+        h.diubah = sekarang
+      }
+      tandaIsi.set(h.id, tanda)
+    }
+    // lupakan catatan hitungan yang sudah dihapus
+    for (const id of tandaIsi.keys()) {
+      if (!idAda.has(id)) tandaIsi.delete(id)
+    }
+    // $state.snapshot: salinan biasa dari data (bukan proxy Svelte) supaya bisa di-JSON-kan
+    penyimpananGagal = !tulis({ aktifId, hitungan: $state.snapshot(semua) })
+  })
+
+  // ----- judul struk (Tahap 3) -----
+  // dipanggil setiap isi kolom Judul berubah. Lebih dari 30 karakter dipotong + diberi pesan.
+  function ketikJudul(event) {
+    const kolom = event.target
+    if (kolom.value.length > maksJudul) {
+      kolom.value = kolom.value.slice(0, maksJudul)
+      pesanJudul = `Judul struk maksimal ${maksJudul} karakter`
+    } else {
+      pesanJudul = ''
+    }
+    aktif.judul = kolom.value // langsung ke hitungan aktif
+  }
+
+  // ----- riwayat dan berpindah hitungan (Tahap 4) -----
+  // satu baris Riwayat per hitungan, yang terakhir diubah paling atas.
+  // [...semua] menyalin dulu karena sort mengubah urutan aslinya.
+  let riwayat = $derived(
+    [...semua]
+      .sort((a, b) => b.diubah - a.diubah)
+      .map((h) => ({
+        id: h.id,
+        judul: judulTampil(h),
+        label: `${namaBulan[h.bulan - 1]} ${h.tahun}`,
+        jumlahPos: h.daftar.length,
+        total: hitungTotalHitungan(h),
+        waktu: new Date(h.diubah).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
+      })),
+  )
+
+  // jadikan hitungan `id` aktif. Isian formulir, mode ubah, dan pesan error dibersihkan
+  // supaya sisa dari hitungan sebelumnya tidak terbawa.
+  function pindahKe(id) {
+    aktifId = id
+    batal() // reset mode ubah, isian form, dan pesan formulir
+    pesanJudul = ''
+    idKonfirmasiHapus = null
+  }
+
+  function hitunganBaru() {
+    const h = buatHitungan()
+    semua.push(h)
+    pindahKe(h.id)
+  }
+
+  // salinan hitungan aktif; pos disalin dengan id baru. "tiap hari" otomatis mengikuti
+  // jumlah hari bulannya karena totalnya dihitung ulang, bukan disimpan.
+  function gandakan() {
+    const akhiran = ' (salinan)'
+    let dasar = judulTampil(aktif)
+    // judul dijaga tetap maksimal 30 karakter
+    if (dasar.length + akhiran.length > maksJudul) {
+      dasar = dasar.slice(0, maksJudul - akhiran.length).trimEnd()
+    }
+    const salinanPos = $state.snapshot(aktif.daftar).map((pos) => ({ ...pos, id: idBerikutnya++ }))
+    const h = buatHitungan({
+      judul: dasar + akhiran,
+      bulan: aktif.bulan,
+      tahun: aktif.tahun,
+      daftar: salinanPos,
+    })
+    semua.push(h)
+    pindahKe(h.id)
+  }
+
+  function hapusHitungan(id) {
+    const sisa = semua.filter((h) => h.id !== id)
+    if (id !== aktifId) {
+      semua = sisa // yang dihapus bukan yang sedang dibuka: cukup buang
+    } else if (sisa.length === 0) {
+      // tidak ada sisa: buat satu hitungan kosong
+      const h = buatHitungan()
+      semua = [h]
+      pindahKe(h.id)
+    } else {
+      // buka hitungan terbaru (diubah paling akhir) di antara sisanya
+      semua = sisa
+      pindahKe([...sisa].sort((a, b) => b.diubah - a.diubah)[0].id)
+    }
+    idKonfirmasiHapus = null
+  }
 
   // rincian satu pos untuk struk, contoh "31 x Rp 20.000"
   function rincianStruk(pos) {
@@ -211,7 +351,7 @@
   function hapus(id) {
     // ========== BAGIANMU MULAI DI SINI ==========
     // Langkah 1: buang pos yang id-nya sama dengan `id` dari `daftar`
-    daftar = daftar.filter((pos) => pos.id !== id) // simpan semua pos selain yang diklik
+    aktif.daftar = aktif.daftar.filter((pos) => pos.id !== id) // simpan semua pos selain yang diklik
 
     // Langkah 2: kalau pos itu sedang diubah, kembali ke mode tambah
     if (id === idSedangDiubah){
@@ -258,7 +398,7 @@
 
     if (idSedangDiubah === null) {
       // mode tambah
-      daftar.push({
+      aktif.daftar.push({
         id: idBerikutnya,
         nama: nama.trim(),
         nominal: nominal,
@@ -270,7 +410,7 @@
       kosongkanFormulir()
     } else {
       // mode ubah: find mencari satu pos yang id-nya cocok, lalu isinya diperbarui
-      const pos = daftar.find((p) => p.id === idSedangDiubah)
+      const pos = aktif.daftar.find((p) => p.id === idSedangDiubah)
       pos.nama = nama.trim()
       pos.nominal = nominal
       pos.kategori = kategori
@@ -299,14 +439,14 @@
 
       <!-- kapsul: bulan, tahun, dan jumlah hari. Tetap dua <select> yang sama seperti sebelumnya -->
       <div class="kapsul">
-        <select aria-label="Bulan" bind:value={bulan}>
+        <select aria-label="Bulan" bind:value={aktif.bulan}>
           <!-- i mulai dari 0, sedangkan nomor bulan mulai dari 1 -->
           {#each namaBulan as namanya, i}
             <!-- value={...} dengan kurung kurawal: nilainya tetap angka, bukan teks -->
             <option value={i + 1}>{namanya}</option>
           {/each}
         </select>
-        <select aria-label="Tahun" bind:value={tahun}>
+        <select aria-label="Tahun" bind:value={aktif.tahun}>
           {#each daftarTahun as t}
             <option value={t}>{t}</option>
           {/each}
@@ -314,6 +454,49 @@
         <span class="hari">{jumlahHari} hari</span>
       </div>
     </header>
+
+    {#if penyimpananGagal}
+      <p class="catatan-simpan" role="status">Penyimpanan browser tidak tersedia, data tidak akan bertahan</p>
+    {/if}
+
+    <!-- Riwayat: <details> bawaan HTML = bagian buka-tutup tanpa JavaScript tambahan.
+         Satu kartu selebar halaman, jadi sama di laptop dan HP; tertutup hanya makan satu baris. -->
+    <details class="kartu riwayat">
+      <summary>Riwayat <span class="jumlah-riwayat">{semua.length}</span></summary>
+
+      <div class="aksi-buat">
+        <button type="button" class="kecil" onclick={hitunganBaru}>Hitungan baru</button>
+        <button type="button" class="kecil" onclick={gandakan}>Gandakan</button>
+      </div>
+
+      <ul class="daftar-riwayat">
+        {#each riwayat as r (r.id)}
+          <li class="baris-riwayat" class:aktif={r.id === aktifId}>
+            <div class="info-riwayat">
+              <span class="judul-riwayat">
+                {r.judul}
+                {#if r.id === aktifId}<span class="tanda-aktif">Aktif</span>{/if}
+              </span>
+              <span class="meta-riwayat">{r.label} · {r.jumlahPos} pos · {formatRupiah(r.total)}</span>
+              <span class="meta-riwayat">Diubah {r.waktu}</span>
+            </div>
+            <div class="aksi-riwayat">
+              <!-- konfirmasi hapus dua langkah, tanpa window.confirm -->
+              {#if idKonfirmasiHapus === r.id}
+                <span class="tanya">Yakin hapus?</span>
+                <button type="button" class="kecil bahaya" onclick={() => hapusHitungan(r.id)}>Ya</button>
+                <button type="button" class="kecil" onclick={() => (idKonfirmasiHapus = null)}>Batal</button>
+              {:else}
+                {#if r.id !== aktifId}
+                  <button type="button" class="kecil" onclick={() => pindahKe(r.id)}>Buka</button>
+                {/if}
+                <button type="button" class="kecil" onclick={() => (idKonfirmasiHapus = r.id)}>Hapus</button>
+              {/if}
+            </div>
+          </li>
+        {/each}
+      </ul>
+    </details>
 
     <div class="badan">
       <section class="kartu kolom-kiri">
@@ -377,6 +560,21 @@
 
       <div class="kolom-kanan">
         <section class="kartu">
+          <!-- Judul struk: satu arah ke judul hitungan aktif (value + oninput, tanpa bind),
+               supaya batas 30 karakter bisa dipotong sendiri -->
+          <label class="judul-struk">
+            <span class="label">Judul struk</span>
+            <input
+              type="text"
+              placeholder={judulBawaan}
+              value={aktif.judul}
+              oninput={ketikJudul}
+            />
+          </label>
+          {#if pesanJudul}
+            <p class="pesan pesan-judul" role="alert">{pesanJudul}</p>
+          {/if}
+
           <h2>Daftar pos</h2>
           <!-- satu kelompok per kategori yang punya pos (K40): kategori kosong tidak muncul -->
           {#each kelompok as grup (grup.kategori)}
@@ -450,6 +648,7 @@
 {:else}
   <!-- halaman 'cetak' dan 'struk' memakai satu Struk yang sama; mencetak = true hanya saat animasi -->
   <Struk
+    judul={judulStruk}
     {labelBulan}
     {kelompok}
     {totalSemua}
@@ -689,6 +888,140 @@
     border: none;
     color: var(--teks);
     cursor: pointer;
+  }
+
+  /* judul struk */
+  .judul-struk {
+    margin-bottom: var(--j4);
+  }
+  .judul-struk input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 var(--j4);
+    background: var(--kartu);
+    border: 1.5px solid var(--garis);
+    border-radius: var(--sudut-kolom);
+    font: inherit;
+    font-size: 15px;
+    color: var(--teks);
+  }
+  .pesan-judul {
+    margin: calc(-1 * var(--j2)) 0 var(--j4);
+  }
+
+  /* catatan kalau localStorage tidak bisa dipakai */
+  .catatan-simpan {
+    margin: 0 0 var(--j5);
+    padding: var(--j3) var(--j4);
+    background: var(--baris-pos);
+    border-radius: var(--sudut-tombol);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--kat-sampingan);
+  }
+
+  /* riwayat */
+  .riwayat {
+    margin-bottom: var(--j5);
+    padding: var(--j2) var(--j6);
+  }
+  summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: var(--j2);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .jumlah-riwayat {
+    padding: 0 var(--j2);
+    background: var(--hijau-muda);
+    color: var(--hijau-muda-teks);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .aksi-buat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--j2);
+    margin: var(--j2) 0 var(--j4);
+  }
+  .kecil {
+    min-height: 44px;
+    padding: 0 var(--j4);
+    background: var(--kartu);
+    border: 1.5px solid var(--garis);
+    border-radius: var(--sudut-tombol);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teks);
+    cursor: pointer;
+  }
+  .bahaya {
+    background: var(--kat-sampingan);
+    border-color: var(--kat-sampingan);
+    color: #fff;
+  }
+  .daftar-riwayat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--j2);
+    margin-bottom: var(--j4);
+  }
+  .baris-riwayat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--j2) var(--j4);
+    padding: var(--j3) var(--j4);
+    background: var(--baris-pos);
+    border: 1.5px solid transparent;
+    border-radius: var(--sudut-tombol);
+  }
+  .baris-riwayat.aktif {
+    border-color: var(--hijau);
+  }
+  .info-riwayat {
+    flex: 1 1 200px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .judul-riwayat {
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .tanda-aktif {
+    margin-left: var(--j2);
+    padding: 0 var(--j2);
+    background: var(--hijau);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .meta-riwayat {
+    font-size: 13px;
+    color: var(--teks-pudar);
+  }
+  .aksi-riwayat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--j2);
+  }
+  .tanya {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .kecil:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--fokus);
   }
 
   /* panel ringkasan gelap */
