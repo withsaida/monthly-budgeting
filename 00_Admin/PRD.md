@@ -119,8 +119,9 @@ Setiap kebutuhan punya bukti selesai yang bisa dicek.
 | I1-04 | Memilih bulan dan tahun rencana; jumlah harinya mengikuti kalender | Ganti bulan atau tahun, jumlah hari yang tampil ikut berubah; pengaruhnya ke total diuji di I1-05 dan I1-06 |
 | I1-05 | Tiap pos punya satuan: tiap hari atau per kali. Tiap hari: nominal dikali jumlah hari bulan yang dipilih (otomatis; Februari 28, tahun kabisat 29). Per kali: nominal dikali Jumlah kali yang diketik pengguna (nilai awal 1; pos bernilai tetap sebulan seperti kos memakai per kali x 1) | Makan Rp 20.000 tiap hari: Januari 620.000, Februari 2027 560.000; gym Rp 50.000 per kali x 4 = 200.000; kos Rp 900.000 per kali x 1 = 900.000 |
 | I1-06 | Total per kategori dan total keseluruhan dihitung otomatis              | Angka cocok dengan hitungan manual               |
-| I1-07 | Nominal tampil dalam format Rupiah                                      | Contoh: Rp 1.250.000                             |
-| I1-08 | Tampilan struk: font monospace, garis putus-putus, subtotal, total, bulan | Tangkapan layar struk                            |
+| I1-07 | Angka uang di daftar dan ringkasan tampil dalam format Rupiah; fungsi `formatRupiah` disimpan di `src/lib/format.js`. Hanya tampilan: data tetap angka | Contoh: 1250000 tampil Rp 1.250.000; total tetap benar |
+| I1-08 | Kolom Nominal memunculkan titik pemisah ribuan langsung saat diketik; data yang disimpan tetap angka (K41) | Ketik 1250000, kolom menampilkan 1.250.000, subtotal tetap benar; kolom kosong dan hapus digit di tengah angka tidak merusak isian |
+| I1-09 | Tampilan struk: font monospace, garis putus-putus, subtotal, total, bulan | Tangkapan layar struk                            |
 
 ### Iterasi 2: Simpan data
 

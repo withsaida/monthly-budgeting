@@ -42,8 +42,9 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 - [x] I1-04 Memilih bulan dan tahun rencana
 - [x] I1-05 Satuan pos: tiap hari (dikali jumlah hari bulan terpilih, otomatis) atau per kali (dikali jumlah kali yang diketik)
 - [x] I1-06 Total per kategori dan total keseluruhan
-- [ ] I1-07 Format Rupiah
-- [ ] I1-08 Tampilan struk belanja
+- [ ] I1-07 Format Rupiah di tampilan (daftar, ringkasan, total)
+- [ ] I1-08 Kolom Nominal bertitik langsung saat diketik
+- [ ] I1-09 Tampilan struk belanja
 
 **Selesai kalau:** aku bisa memasukkan pos-pos satu bulan dan muncul struk dengan total yang benar.
 
@@ -108,6 +109,7 @@ Catat setiap kali kamu mundur, mengulang butir, atau mengubah konsep. Satu baris
 | 14 Des 2026 | I1   | I1  | I1-03 sampai I1-08            | Penomoran ulang butir Iterasi 1 agar sejajar dengan urutan kerja (K35)                                                                                                    |
 | 14 Des 2026 | I1   | I1  | I1-04, I1-05                  | Posisi ditukar: pilih bulan dan tahun menjadi I1-04, pos per bulan atau per hari menjadi I1-05, karena pos per hari butuh bulan terpilih (K36)                            |
 | 15 Des 2026 | I1   | I1  | I1-04, I1-05                  | I1-04: bukti selesai hanya jumlah hari yang berubah (K37). I1-05: pos memakai satuan tiap hari atau per kali, bukan per bulan atau per hari (K38)                         |
+| 15 Des 2026 | I1   | I1  | I1-07 sampai I1-09            | I1-07 dipecah: format Rupiah di tampilan (I1-07) dan titik langsung di kolom Nominal (I1-08, butir baru); tampilan struk bergeser ke I1-09 (K41) |
 
 ## Ide di luar rencana (parkir dulu)
 
