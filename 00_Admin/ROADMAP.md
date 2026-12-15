@@ -12,7 +12,7 @@ Kode seperti `I1-03` adalah nomor kebutuhan. Penjelasan lengkapnya ada di `PRD.m
 | ------- | ----------------------------------------- | ---------- |
 | 0       | Dokumen, repo, kerangka Svelte lokal      | ✅ Selesai |
 | 1       | MVP: input pos, total, tampilan struk     | ✅ Selesai |
-| 2       | Simpan data dan template bulanan          | ⬜ Belum   |
+| 2       | Simpan data, riwayat hitungan, judul struk | ✅ Selesai |
 | 3       | Export gambar/PDF dan target tabungan     | ⬜ Belum   |
 | 4       | Polish, build lokal, deploy (garis finis) | ⬜ Belum   |
 | v2.0    | Sisa uang saku, persentase, peringatan    | ⬜ Belum   |
@@ -54,11 +54,12 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 
 ## Iterasi 2 — Simpan data
 
-- [ ] I2-01 Data tersimpan di browser dan tetap ada setelah dimuat ulang
-- [ ] I2-02 Rencana disimpan per bulan
-- [ ] I2-03 Membuat rencana bulan baru dari template atau bulan lalu
+- [x] I2-01 Data tersimpan di browser dan tetap ada setelah dimuat ulang
+- [x] I2-02 Banyak hitungan (judul, bulan, tahun, daftar pos) tersimpan terpisah; riwayat bisa dibuka dan dihapus
+- [x] I2-03 Membuat hitungan baru (kosong) atau menggandakan hitungan aktif sebagai titik awal
+- [x] I2-04 Judul struk bisa diatur per hitungan
 
-**Selesai kalau:** menutup dan membuka lagi halaman tidak menghilangkan rencana, dan bulan baru bisa dimulai dari bulan lalu.
+**Selesai kalau:** menutup dan membuka lagi halaman tidak menghilangkan rencana, dan hitungan baru bisa dimulai dari salinan hitungan lain.
 
 **Catatan belajar:** _isi sendiri_
 
@@ -117,6 +118,7 @@ Catat setiap kali kamu mundur, mengulang butir, atau mengubah konsep. Satu baris
 | 15 Des 2026 | I1   | I1  | I1-09 sampai I1-11            | Tampilan struk dipecah tiga: halaman struk (I1-09), percantik halaman input (I1-10), animasi mencetak (I1-11); tombol unduh disiapkan nonaktif, pengaktifannya tetap I3-01 (K45). Pindah halaman memakai variabel `halaman` (K46) |
 | 15 Des 2026 | I1   | I1  | I1-09 sampai I1-11            | Dikerjakan sekaligus dalam satu sesi dan satu cabang, satu commit kode dan satu commit dokumen (K47); acuan gaya di `02_Desain/gaya_tampilan.md` |
 | 15 Des 2026 | I1   | I1  | I1-09 sampai I1-11            | Selesai dan lolos tes manual (struk, tampilan responsif, animasi mencetak); Iterasi 1 selesai (K47) |
+| 16 Des 2026 | I2   | I2  | I2-01 sampai I2-04            | Konsep "hitungan" menggantikan rencana per bulan; dikerjakan sekaligus (K48). Selesai dan lolos tes manual; template ditunda (K49) |
 
 ## Ide di luar rencana (parkir dulu)
 

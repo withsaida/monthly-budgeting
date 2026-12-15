@@ -129,9 +129,10 @@ Setiap kebutuhan punya bukti selesai yang bisa dicek.
 
 | ID    | Yang harus bisa                                   | Bukti selesai                        |
 | ----- | ------------------------------------------------- | ------------------------------------ |
-| I2-01 | Data tersimpan di browser dan tidak hilang saat halaman dimuat ulang | Muat ulang, data tetap ada |
-| I2-02 | Rencana disimpan per bulan                        | Bulan berbeda punya rencana berbeda  |
-| I2-03 | Membuat rencana bulan baru dari template atau bulan lalu | Rencana baru terisi otomatis  |
+| I2-01 | Data tersimpan di localStorage (satu key `monthly-budgeting-v1`, tanpa backend); data kosong, rusak, atau berversi tak dikenal tidak membuat aplikasi error, dan penyimpanan yang tidak tersedia diberi catatan | Muat ulang, data tetap ada; isi localStorage dirusak, layar tetap tampil |
+| I2-02 | Satu "hitungan" = judul, bulan, tahun, dan daftar pos. Pengguna boleh punya banyak hitungan, termasuk beberapa di bulan yang sama; tersimpan otomatis per id. Riwayat (buka-tutup) menampilkan semua hitungan terbaru dulu dengan aksi Buka dan Hapus (konfirmasi dua langkah) | Dua hitungan di bulan yang sama tidak saling menimpa; menghapus hitungan aktif membuka yang terbaru lainnya |
+| I2-03 | Tombol Hitungan baru (kosong) dan Gandakan (salinan hitungan aktif, judul + " (salinan)", pos beride baru) | Salinan langsung aktif dan mengubahnya tidak mengubah aslinya |
+| I2-04 | Kolom Judul struk (maks 30 karakter, bawaan "Rencana Bulan Ini") tampil di struk menggantikan teks tetap | Judul panjang patah baris, lebar kertas tetap |
 
 ### Iterasi 3: Export dan tabungan
 
