@@ -37,6 +37,29 @@
     return pos.nominal * pos.jumlahKali
   }
 
+  // ----- total per kategori dan keseluruhan (I1-06) -----
+  const daftarKategori = ['pokok', 'sampingan', 'tabungan']
+
+  // map: ubah tiap nama kategori menjadi satu baris ringkasan.
+  // filter: ambil pos di kategori itu saja.
+  // reduce: seperti celengan. Mulai dari 0, lalu total tiap pos dimasukkan satu per satu.
+  // filter terakhir: kategori yang tidak punya pos dibuang.
+  let ringkasan = $derived(
+    daftarKategori
+      .map((k) => {
+        const isi = daftar.filter((pos) => pos.kategori === k)
+        return {
+          kategori: k,
+          jumlahPos: isi.length,
+          total: isi.reduce((celengan, pos) => celengan + totalPos(pos), 0),
+        }
+      })
+      .filter((baris) => baris.jumlahPos > 0),
+  )
+
+  // total keseluruhan: celengan yang sama, tapi untuk semua pos di `daftar`
+  let totalSemua = $derived(daftar.reduce((celengan, pos) => celengan + totalPos(pos), 0))
+
   function kosongkanFormulir() {
     pesan = ''
     nama = ''
@@ -211,3 +234,11 @@
     </li>
   {/each}
 </ul>
+
+<!-- ringkasan hanya tampil kalau ada pos, jadi tidak pernah muncul "Total: 0" -->
+{#if daftar.length > 0}
+  {#each ringkasan as baris (baris.kategori)}
+    <p>{baris.kategori}: {baris.total}</p>
+  {/each}
+  <p>Total: {totalSemua}</p>
+{/if}
