@@ -1,4 +1,7 @@
 <script>
+  // import: ambil fungsi formatRupiah dari berkas lib/format.js (I1-07)
+  import { formatRupiah } from './lib/format.js'
+
   // $state: nilai yang dipantau Svelte. Kalau berubah, tampilan ikut diperbarui.
   let nama = $state('')
   let nominal = $state(null) // null = isian angka masih kosong
@@ -224,11 +227,11 @@
     <li>
       {pos.nama} ({pos.kategori}):
       {#if pos.satuan === 'tiap hari'}
-        {pos.nominal} x {jumlahHari} hari
+        {formatRupiah(pos.nominal)} x {jumlahHari} hari
       {:else}
-        {pos.nominal} x {pos.jumlahKali} kali
+        {formatRupiah(pos.nominal)} x {pos.jumlahKali} kali
       {/if}
-      = {totalPos(pos)}
+      = {formatRupiah(totalPos(pos))}
       <button onclick={() => mulaiUbah(pos)}>Ubah</button>
       <button onclick={() => hapus(pos.id)}>Hapus</button>
     </li>
@@ -238,7 +241,7 @@
 <!-- ringkasan hanya tampil kalau ada pos, jadi tidak pernah muncul "Total: 0" -->
 {#if daftar.length > 0}
   {#each ringkasan as baris (baris.kategori)}
-    <p>{baris.kategori}: {baris.total}</p>
+    <p>{baris.kategori}: {formatRupiah(baris.total)}</p>
   {/each}
-  <p>Total: {totalSemua}</p>
+  <p>Total: {formatRupiah(totalSemua)}</p>
 {/if}
