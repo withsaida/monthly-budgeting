@@ -11,7 +11,7 @@ Kode seperti `I1-03` adalah nomor kebutuhan. Penjelasan lengkapnya ada di `PRD.m
 | Iterasi | Isi singkat                               | Status     |
 | ------- | ----------------------------------------- | ---------- |
 | 0       | Dokumen, repo, kerangka Svelte lokal      | ✅ Selesai |
-| 1       | MVP: input pos, total, tampilan struk     | 🟨 Sedang dikerjakan |
+| 1       | MVP: input pos, total, tampilan struk     | ✅ Selesai |
 | 2       | Simpan data dan template bulanan          | ⬜ Belum   |
 | 3       | Export gambar/PDF dan target tabungan     | ⬜ Belum   |
 | 4       | Polish, build lokal, deploy (garis finis) | ⬜ Belum   |
@@ -44,9 +44,9 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 - [x] I1-06 Total per kategori dan total keseluruhan
 - [x] I1-07 Format Rupiah di tampilan (daftar, ringkasan, total)
 - [x] I1-08 Kolom Nominal bertitik langsung saat diketik
-- [ ] I1-09 Halaman struk: tombol Cetak struk, struk bergaya kertas kasir, tombol Kembali, tombol unduh tampil (nonaktif)
-- [ ] I1-10 Percantik halaman input, responsif untuk laptop dan HP
-- [ ] I1-11 Animasi mencetak struk
+- [x] I1-09 Halaman struk: tombol Cetak struk, struk bergaya kertas kasir, tombol Kembali, tombol unduh tampil (nonaktif)
+- [x] I1-10 Percantik halaman input, responsif untuk laptop dan HP
+- [x] I1-11 Animasi mencetak struk
 
 **Selesai kalau:** aku bisa memasukkan pos-pos satu bulan dan muncul struk dengan total yang benar, dengan tampilan yang rapi di laptop dan HP.
 
@@ -116,6 +116,7 @@ Catat setiap kali kamu mundur, mengulang butir, atau mengubah konsep. Satu baris
 | 15 Des 2026 | I1   | I1  | I1-08                         | Selesai dan lolos tes manual. Nominal dibatasi 12 digit (K43); peringatan pecahan hanya untuk ketikan, teks tempel cukup dibersihkan (K44) |
 | 15 Des 2026 | I1   | I1  | I1-09 sampai I1-11            | Tampilan struk dipecah tiga: halaman struk (I1-09), percantik halaman input (I1-10), animasi mencetak (I1-11); tombol unduh disiapkan nonaktif, pengaktifannya tetap I3-01 (K45). Pindah halaman memakai variabel `halaman` (K46) |
 | 15 Des 2026 | I1   | I1  | I1-09 sampai I1-11            | Dikerjakan sekaligus dalam satu sesi dan satu cabang, satu commit kode dan satu commit dokumen (K47); acuan gaya di `02_Desain/gaya_tampilan.md` |
+| 15 Des 2026 | I1   | I1  | I1-09 sampai I1-11            | Selesai dan lolos tes manual (struk, tampilan responsif, animasi mencetak); Iterasi 1 selesai (K47) |
 
 ## Ide di luar rencana (parkir dulu)
 
