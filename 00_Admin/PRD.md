@@ -121,7 +121,9 @@ Setiap kebutuhan punya bukti selesai yang bisa dicek.
 | I1-06 | Total per kategori dan total keseluruhan dihitung otomatis              | Angka cocok dengan hitungan manual               |
 | I1-07 | Angka uang di daftar dan ringkasan tampil dalam format Rupiah; fungsi `formatRupiah` disimpan di `src/lib/format.js`. Hanya tampilan: data tetap angka | Contoh: 1250000 tampil Rp 1.250.000; total tetap benar |
 | I1-08 | Kolom Nominal memunculkan titik pemisah ribuan langsung saat diketik; data yang disimpan tetap angka (K41). Nominal harus bilangan bulat; ketikan titik atau koma ditolak dengan peringatan (K42). Maksimal 12 digit (K43). Teks tempel hanya dibersihkan dari tanda selain digit, tanpa peringatan (K44) | Ketik 1250000, kolom menampilkan 1.250.000, subtotal tetap benar; kolom kosong dan hapus digit di tengah angka tidak merusak isian; mengetik titik atau koma memunculkan peringatan; digit ke-13 ditolak |
-| I1-09 | Tampilan struk: font monospace, garis putus-putus, subtotal, total, bulan | Tangkapan layar struk                            |
+| I1-09 | Halaman struk: tombol Cetak struk di halaman input membuka halaman struk (pindah halaman memakai variabel `halaman`, K46). Struk bergaya kertas kasir: font monospace, garis, rincian tiap pos, subtotal kategori, total, bulan. Ada tombol Kembali; tombol Unduh PNG dan PDF tampil tapi nonaktif (K45). Kategori kosong dan daftar kosong tidak menghasilkan output (K40) | Klik Cetak struk, struk muncul dengan total yang benar; Kembali membawa ke halaman input dengan data utuh |
+| I1-10 | Percantik halaman input: warna, huruf, kartu, jarak (margin dan padding) dari satu skala tetap, responsif untuk laptop dan HP (K45). Acuan: mockup "Mockup Monthly Budgeting" di claude.ai | Tangkapan layar di laptop dan lebar HP 390 px tampil rapi, tanpa elemen terpotong |
+| I1-11 | Animasi mencetak struk (kertas keluar dari printer, sekitar 3 detik) sebelum pindah ke halaman struk; dilewati kalau perangkat mematikan animasi (K45) | Klik Cetak struk, animasi tampil, lalu halaman struk terbuka |
 
 ### Iterasi 2: Simpan data
 
