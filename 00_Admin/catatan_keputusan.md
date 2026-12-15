@@ -49,6 +49,8 @@ Cara pakai: setiap keputusan baru dan setiap perubahan konsep dicatat di sini. B
 | K40 | Ringkasan total (I1-06): baris kategori hanya tampil kalau kategori itu punya minimal satu pos, diikuti satu baris "Total". Kalau daftar kosong, seluruh ringkasan tidak tampil (tidak ada "Total: 0") | Ketentuan pemilik untuk I1-06 | 15 Des 2026 | Terkunci |
 | K41 | Iterasi 1 dipecah lagi: I1-07 format Rupiah di tampilan, dengan fungsi `formatRupiah` di berkas `src/lib/format.js` (pertama kali memakai `export` dan `import`); I1-08 (baru) kolom Nominal memunculkan titik langsung saat diketik (kolom teks, kursor dijaga, data tetap angka); tampilan struk bergeser ke I1-09. Penomoran dirapikan agar sejajar urutan kerja | Pemilik memilih titik langsung di kolom; fungsi format dipakai bersama oleh daftar, kolom, dan struk | 15 Des 2026 | Terkunci |
 | K42 | Nominal harus bilangan bulat. Isian pecahan seperti 1.20 atau 1,20 memunculkan peringatan. Dikerjakan di I1-08, bukan di I1-07 | Usulan pemilik; kolom angka yang sekarang bisa membaca `1.000` sebagai 1, jadi pengecekan lebih tepat dibuat saat kolomnya diganti di I1-08 | 15 Des 2026 | Terkunci |
+| K43 | Nominal maksimal 12 digit. Ketikan atau tempelan yang melebihi ditolak seluruhnya, nilai lama tetap, dengan pesan "Nominal maksimal 12 digit" | Angka yang terlalu besar kehilangan ketepatan di JavaScript, apalagi setelah dikali; usulan Claude Code, disetujui pemilik | 15 Des 2026 | Terkunci |
+| K44 | Teks yang ditempel di kolom Nominal tidak diperiksa khusus: tanda selain digit dibuang tanpa peringatan, jadi menempel 1,20 atau 1.20 menghasilkan 120. Mengubah sebagian K42: peringatan pecahan hanya berlaku untuk ketikan | Pilihan pemilik (cara B) | 15 Des 2026 | Terkunci |
 
 ## B. Perlu diputuskan atau dikonfirmasi
 
@@ -89,3 +91,4 @@ Tidak ada yang terbuka saat ini.
 | 15 Des 2026 | K40 | Ditambahkan | Cara tampil ringkasan total (I1-06) ditetapkan pemilik |
 | 15 Des 2026 | K41 | Ditambahkan | I1-07 dipecah jadi format tampilan dan titik langsung di kolom (I1-08, baru); struk jadi I1-09; PRD dan roadmap disesuaikan |
 | 15 Des 2026 | K42 | Ditambahkan | Syarat bilangan bulat untuk nominal dimasukkan ke I1-08; PRD dan roadmap disesuaikan |
+| 15 Des 2026 | K43, K44 | Ditambahkan | Batas 12 digit dan perlakuan teks tempel (I1-08) diputuskan pemilik; K44 mengubah sebagian K42; PRD dan roadmap disesuaikan |
