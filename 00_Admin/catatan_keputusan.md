@@ -46,6 +46,7 @@ Cara pakai: setiap keputusan baru dan setiap perubahan konsep dicatat di sini. B
 | K37 | Bukti selesai I1-04 disempitkan: cukup jumlah hari yang tampil ikut berubah saat bulan atau tahun diganti. Pengaruhnya ke total diuji di I1-05 dan I1-06 | Total pos baru ada di I1-05, jadi bukti lama tidak bisa dipenuhi di I1-04; saran dari Claude Code, disetujui pemilik | 15 Des 2026 | Terkunci |
 | K38 | Satuan pos ada dua pilihan, dipilih pengguna saat membuat pos: **tiap hari** (nominal dikali jumlah hari bulan terpilih, otomatis) dan **per kali** (nominal dikali Jumlah kali yang diketik; nilai awal 1, diisi sekali saat pos dibuat dan bisa diubah lewat Ubah). Pos bernilai tetap sebulan, seperti kos, memakai per kali x 1. Menggantikan rencana lama "per bulan atau per hari" (K14 tetap berlaku untuk tiap hari) | Contoh pemilik: makan dikali jumlah hari bulan itu; gym tidak menentu, 3 sampai 5 kali sebulan, jadi jumlah kalinya diketik sendiri. Label "per bulan" dihindari karena menyesatkan | 15 Des 2026 | Terkunci |
 | K39 | Kalau satuan pos diganti dari per kali ke tiap hari lalu disimpan, Jumlah kali disimpan sebagai 1. Selama belum disimpan, angka di formulir tidak hilang. Dicoba dulu, boleh diubah kalau tidak cocok | Pilihan pemilik (cara A): tidak ada angka tersembunyi di data pos | 15 Des 2026 | Terkunci |
+| K40 | Ringkasan total (I1-06): baris kategori hanya tampil kalau kategori itu punya minimal satu pos, diikuti satu baris "Total". Kalau daftar kosong, seluruh ringkasan tidak tampil (tidak ada "Total: 0") | Ketentuan pemilik untuk I1-06 | 15 Des 2026 | Terkunci |
 
 ## B. Perlu diputuskan atau dikonfirmasi
 
@@ -83,3 +84,4 @@ Tidak ada yang terbuka saat ini.
 | 15 Des 2026 | K36 | Ditambahkan | Posisi I1-04 dan I1-05 ditukar; rujukan di PRD, roadmap, dan K14 disesuaikan |
 | 15 Des 2026 | K37, K38 | Ditambahkan | Bukti selesai I1-04 disempitkan; satuan pos tiap hari atau per kali menggantikan per bulan atau per hari (I1-05); PRD dan roadmap disesuaikan |
 | 15 Des 2026 | K39 | Ditambahkan | Nasib Jumlah kali saat satuan diganti ke tiap hari (I1-05) diputuskan pemilik |
+| 15 Des 2026 | K40 | Ditambahkan | Cara tampil ringkasan total (I1-06) ditetapkan pemilik |
