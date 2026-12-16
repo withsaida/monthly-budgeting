@@ -1,0 +1,50 @@
+# Alur otomatis (GitHub Actions): tiap push ke main, bangun aplikasi lalu tayangkan ke GitHub Pages.
+name: Deploy ke GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # workflow_dispatch: boleh dijalankan manual dari tab Actions
+  workflow_dispatch:
+
+# izin minimal: baca kode, tulis ke Pages, dan token identitas untuk deploy
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# hanya satu deploy berjalan sekaligus; yang lama dibatalkan bila ada yang baru
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # Vite 8 butuh Node ^20.19 atau >=22.12, jadi pakai 22
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 01_Kode/package-lock.json
+      # aplikasi ada di 01_Kode, bukan di akar repo
+      - run: npm ci
+        working-directory: 01_Kode
+      - run: npm run build
+        working-directory: 01_Kode
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: 01_Kode/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

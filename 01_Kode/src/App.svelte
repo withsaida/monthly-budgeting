@@ -609,20 +609,23 @@
                       {/if}
                     </span>
                     <span class="total">{formatRupiah(item.total)}</span>
-                    <button class="ikon" aria-label="Ubah {item.nama}" onclick={() => mulaiUbah(item.data)}>
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 20h9" />
-                        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" />
-                      </svg>
-                    </button>
-                    <button class="ikon" aria-label="Hapus {item.nama}" onclick={() => hapus(item.data.id)}>
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 6h18" />
-                        <path d="M8 6V4h8v2" />
-                        <path d="M6 6l1 14h10l1-14" />
-                        <path d="M10 11v5M14 11v5" />
-                      </svg>
-                    </button>
+                    <!-- Ubah dan Hapus satu kelompok: tidak pernah terpisah baris -->
+                    <div class="aksi-pos">
+                      <button class="ikon" aria-label="Ubah {item.nama}" onclick={() => mulaiUbah(item.data)}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 20h9" />
+                          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" />
+                        </svg>
+                      </button>
+                      <button class="ikon" aria-label="Hapus {item.nama}" onclick={() => hapus(item.data.id)}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 6h18" />
+                          <path d="M8 6V4h8v2" />
+                          <path d="M6 6l1 14h10l1-14" />
+                          <path d="M10 11v5M14 11v5" />
+                        </svg>
+                      </button>
+                    </div>
                   </li>
                 {/each}
               </ul>
@@ -733,7 +736,7 @@
     border: none;
     background: transparent;
     font: inherit;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     color: var(--teks);
     cursor: pointer;
@@ -794,6 +797,7 @@
     font-weight: 600;
     color: var(--teks-pudar);
   }
+  /* 16px: di bawah itu iOS Safari memperbesar layar otomatis saat kolom difokuskan */
   form input,
   form select {
     width: 100%;
@@ -803,7 +807,7 @@
     border: 1.5px solid var(--garis);
     border-radius: var(--sudut-kolom);
     font: inherit;
-    font-size: 15px;
+    font-size: 16px;
     color: var(--teks);
   }
   form button {
@@ -868,9 +872,17 @@
     flex-direction: column;
     gap: var(--j2);
   }
+  /* .grup jadi "wadah ukuran": aturan @container di bawah mengukur lebar daftar, bukan jendela.
+     Jadi tata letak baris mengikuti lebar kartu (satu atau dua kolom), bukan lebar layar. */
+  .grup {
+    container-type: inline-size;
+  }
+  /* grid: tiap elemen punya tempat tetap. Beda dengan flex-wrap, tombol tidak bisa
+     "terlempar" sendirian ke baris bawah. Bawaan = layar lebar, satu baris. */
   .baris-pos {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto auto;
+    grid-template-areas: 'nama rincian total aksi';
     align-items: center;
     gap: var(--j1) var(--j3);
     padding: var(--j3) var(--j4);
@@ -878,21 +890,52 @@
     border-radius: var(--sudut-tombol);
   }
   .nama {
-    flex: 1 1 120px;
-    min-width: 0;
+    grid-area: nama;
+    min-width: 0; /* boleh menyusut, nama panjang patah baris */
     font-size: 15px;
     font-weight: 600;
     overflow-wrap: anywhere;
   }
   .rincian {
-    flex: 1 1 140px;
+    grid-area: rincian;
+    min-width: 0;
     font-size: 13px;
     color: var(--teks-pudar);
   }
   .total {
-    margin-left: auto;
+    grid-area: total;
+    text-align: right;
+    white-space: nowrap;
     font-size: 15px;
     font-weight: 700;
+  }
+  /* kelompok tombol: lebarnya tetap (kolom auto) dan tidak bisa menyusut */
+  .aksi-pos {
+    grid-area: aksi;
+    /* rata kanan di semua baris: di mode sempit kolomnya ikut selebar .total, jadi tanpa ini
+       tombol menempel di kiri kolom dan posisinya bergeser-geser antar baris */
+    justify-self: end;
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+  }
+  /* sedang (kartu dua kolom): rincian turun ke baris kedua di bawah nama; tombol tetap di baris 1 */
+  @container (max-width: 520px) {
+    .baris-pos {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        'nama total aksi'
+        'rincian rincian rincian';
+    }
+  }
+  /* sempit (HP): nama + tombol di baris 1, rincian + total di baris 2 */
+  @container (max-width: 340px) {
+    .baris-pos {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'nama aksi'
+        'rincian total';
+    }
   }
   .ikon {
     width: 44px;
@@ -918,7 +961,7 @@
     border: 1.5px solid var(--garis);
     border-radius: var(--sudut-kolom);
     font: inherit;
-    font-size: 15px;
+    font-size: 16px;
     color: var(--teks);
   }
   .pesan-judul {

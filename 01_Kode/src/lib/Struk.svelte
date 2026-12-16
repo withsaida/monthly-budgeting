@@ -50,7 +50,7 @@
 </script>
 
 <div class="halaman">
-  <h2 class="judul">Struk bulan ini</h2>
+  <h1 class="judul">Struk bulan ini</h1>
 
   <div class="alur">
     <!-- printer hanya ada selama animasi. {#if} membuangnya dari halaman begitu `mencetak` false -->
