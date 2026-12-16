@@ -1,15 +1,42 @@
 <script>
   import { formatRupiah } from './format.js'
+  import { unduhPng, unduhPdf } from './unduh.js'
 
   // $props: pintu masuk data dari luar. Seperti kotak pos komponen ini: App.svelte yang
   // mengisi, Struk.svelte hanya membaca dan menampilkan. Komponen ini tidak menghitung apa pun.
   //  judul      : judul struk dari hitungan aktif, ditulis biasa; kapital diatur CSS (.kop)
   //  labelBulan : teks seperti "Januari 2026"
-  //  kelompok   : [{ kategori, subtotal, pos: [{ nama, rincian, total }] }]
+  //  kelompok   : [{ kategori, subtotal, persen, pos: [{ nama, rincian, total }] }]
   //  totalSemua : total keseluruhan (angka)
+  //  (tiap kelompok juga membawa `persen`: teks seperti "61%" atau "<1%", sudah dihitung App)
   //  onkembali  : fungsi yang dipanggil saat tombol Kembali diklik
   //  mencetak   : true selama animasi (I1-11); `= false` adalah nilai bawaan kalau tidak diisi
   let { judul = 'Rencana Bulan Ini', labelBulan, kelompok, totalSemua, onkembali, mencetak = false } = $props()
+
+  // ----- unduh (Iterasi 3) -----
+  // bind:this di markup mengisi variabel ini dengan elemen .kertas yang asli (bukan salinan),
+  // jadi hanya kertas yang difoto, tanpa tombol dan latar gelap.
+  let kertas = $state(null)
+  // sibuk: null = tidak ada proses; 'png' atau 'pdf' = sedang menyiapkan berkas itu. Tombol dikunci selama sibuk.
+  let sibuk = $state(null)
+  let galat = $state('') // pesan kalau gagal
+
+  // dibungkus try/catch supaya kegagalan (font, memori, dll.) tidak membuat halaman rusak
+  async function unduh(jenis) {
+    if (sibuk || !kertas) return
+    sibuk = jenis
+    galat = ''
+    try {
+      // satu fungsi untuk dua tombol; yang berbeda hanya pembuat berkasnya
+      const buat = jenis === 'pdf' ? unduhPdf : unduhPng
+      await buat(kertas, judul, labelBulan)
+    } catch (e) {
+      console.error(e)
+      galat = 'Gagal membuat berkas, coba lagi'
+    } finally {
+      sibuk = null // jalan baik berhasil maupun gagal
+    }
+  }
 
   // titik-titik tepi bergerigi (28 gigi) untuk <polygon>, dihitung sekali saja
   const jumlahGigi = 28
@@ -37,7 +64,7 @@
 
     <div class="pembungkus">
     <!-- class:meluncur: kelas "meluncur" dipasang hanya saat mencetak = true -->
-    <div class="kertas" class:meluncur={mencetak}>
+    <div class="kertas" class:meluncur={mencetak} bind:this={kertas}>
       <p class="kop">{judul}</p>
       <p class="bulan">{labelBulan}</p>
       <div class="ganda"></div>
@@ -63,10 +90,25 @@
       {/each}
 
       <div class="putus"></div>
+
+      <!-- persen tiap kategori terhadap total, seperti baris diskon di struk belanja.
+           Hanya spasi (tanpa garis baru). Kalau persen kosong (total 0) barisnya tidak dibuat. -->
+      <div class="blok-persen">
+        {#each kelompok as grup (grup.kategori)}
+          {#if grup.persen}
+            <div class="baris pos">
+              <span>{grup.kategori}</span>
+              <span>{grup.persen}</span>
+            </div>
+          {/if}
+        {/each}
+      </div>
+
       <div class="baris total">
         <span>TOTAL ALOKASI</span>
         <span>{formatRupiah(totalSemua)}</span>
       </div>
+
       <div class="ganda"></div>
       <p class="penutup">Semoga cukup sampai akhir bulan</p>
 
@@ -81,10 +123,16 @@
   {#if !mencetak}
     <div class="tombol">
       <button class="kembali" onclick={onkembali}>Kembali</button>
-      <button class="unduh" disabled>Unduh PNG</button>
-      <button class="unduh" disabled>Unduh PDF</button>
+      <button class="unduh" disabled={mencetak || sibuk !== null} onclick={() => unduh('png')}>
+        {sibuk === 'png' ? 'Menyiapkan...' : 'Unduh PNG'}
+      </button>
+      <button class="unduh" disabled={mencetak || sibuk !== null} onclick={() => unduh('pdf')}>
+        {sibuk === 'pdf' ? 'Menyiapkan...' : 'Unduh PDF'}
+      </button>
     </div>
-    <p class="catatan">Tombol unduh aktif di Iterasi 3</p>
+    {#if galat}
+      <p class="galat" role="alert">{galat}</p>
+    {/if}
   {/if}
 </div>
 
@@ -242,6 +290,10 @@
     margin-left: var(--j2);
   }
 
+  .blok-persen {
+    margin-bottom: var(--j3);
+  }
+
   .kiri {
     display: flex;
     flex-direction: column;
@@ -297,19 +349,21 @@
   }
 
   .unduh {
-    background: #34453d;
-    border: 1.5px solid #34453d;
-    color: #9fb0a7;
+    background: #f2c14e;
+    border: 1.5px solid #f2c14e;
+    color: #1e2b26;
   }
 
   .unduh:disabled {
+    opacity: 0.6;
     cursor: not-allowed;
   }
 
-  .catatan {
+  .galat {
     margin: 0;
-    font-size: 12px;
-    color: #c9d4ce;
+    font-size: 13px;
+    font-weight: 600;
+    color: #f2c14e;
   }
 
   button:focus-visible {

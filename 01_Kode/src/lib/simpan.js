@@ -1,6 +1,7 @@
 // Penyimpanan di localStorage (Iterasi 2). Satu key berisi semua "hitungan".
 // Bentuk data:
 //   { versi: 1, aktifId: "...", hitungan: [{ id, judul, bulan, tahun, daftar: [pos...], dibuat, diubah }] }
+// Field lama yang tidak dikenal (mis. targetTabungan dari versi sebelumnya) diabaikan dan tidak disimpan ulang.
 // Semua fungsi di sini aman: tidak ada yang melempar error ke pemanggil.
 
 export const kunci = 'monthly-budgeting-v1'

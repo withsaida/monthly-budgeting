@@ -5,7 +5,7 @@
   import Struk from './lib/Struk.svelte'
   // simpan.js: baca/tulis localStorage. hitung.js: hitungan hari dan total (juga dipakai Riwayat).
   import { muat, tulis, buatHitungan, idPosBerikutnya, judulBawaan, maksJudul } from './lib/simpan.js'
-  import { hariDalamBulan, hitungTotalPos, hitungTotalHitungan } from './lib/hitung.js'
+  import { hariDalamBulan, hitungTotalPos, hitungTotalHitungan, bagiPersen, labelPersen } from './lib/hitung.js'
 
   // ----- hitungan: data utama aplikasi (Iterasi 2) -----
   // `semua` = daftar SEMUA hitungan, `aktifId` = hitungan yang sedang dibuka.
@@ -93,6 +93,17 @@
 
   // total keseluruhan: celengan yang sama, tapi untuk semua pos di `daftar`
   let totalSemua = $derived(daftar.reduce((celengan, pos) => celengan + totalPos(pos), 0))
+
+  // ----- persentase tiap kategori terhadap total alokasi (I3-02) -----
+  // bagiPersen membagi 100 ke kategori sesuai nilainya (jumlah selalu tepat 100).
+  // Hasilnya objek { pokok: '61%', ... }. Kalau total 0, bagiPersen mengembalikan [] dan
+  // semua isinya null, jadi tidak ada persen yang tampil. Struk hanya menerima teks jadinya.
+  let persenKategori = $derived.by(() => {
+    const hasil = bagiPersen(ringkasan.map((baris) => baris.total))
+    return Object.fromEntries(
+      ringkasan.map((baris, i) => [baris.kategori, hasil.length > 0 ? labelPersen(hasil[i]) : null]),
+    )
+  })
 
   // ----- animasi mencetak (I1-11) -----
   const lamaCetak = 2900 // milidetik: sekitar 2,9 detik
@@ -245,6 +256,7 @@
     ringkasan.map((baris) => ({
       kategori: baris.kategori,
       subtotal: baris.total,
+      persen: persenKategori[baris.kategori], // teks seperti "61%" atau "<1%", null kalau tak ada
       pos: daftar
         .filter((pos) => pos.kategori === baris.kategori)
         .map((pos) => ({
@@ -627,7 +639,11 @@
               {#each ringkasan as baris (baris.kategori)}
                 <li>
                   <span class="titik" style:background="var(--kat-{baris.kategori})"></span>
-                  <span class="panel-kat">{baris.kategori}</span>
+                  <!-- persen di samping nama kategori, lebih pudar dari nominal; tidak ada kalau total 0 -->
+                  <span class="panel-kat">
+                    {baris.kategori}
+                    {#if persenKategori[baris.kategori]}<span class="panel-persen">{persenKategori[baris.kategori]}</span>{/if}
+                  </span>
                   <span>{formatRupiah(baris.total)}</span>
                 </li>
               {/each}
@@ -1057,6 +1073,10 @@
   }
   .panel-kat {
     margin-right: auto;
+  }
+  .panel-persen {
+    margin-left: var(--j1);
+    color: #9fb0a7; /* lebih pudar dari nominal (--teks-gelap-2) */
   }
   .cetak {
     width: 100%;
