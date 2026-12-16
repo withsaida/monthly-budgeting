@@ -14,7 +14,7 @@ Kode seperti `I1-03` adalah nomor kebutuhan. Penjelasan lengkapnya ada di `PRD.m
 | 1       | MVP: input pos, total, tampilan struk     | ✅ Selesai |
 | 2       | Simpan data, riwayat hitungan, judul struk | ✅ Selesai |
 | 3       | Export gambar/PDF dan persentase alokasi  | ✅ Selesai |
-| 4       | Polish, build lokal, deploy (garis finis) | ⬜ Belum   |
+| 4       | Polish, build lokal, deploy (garis finis) | 🟨 Sedang dikerjakan |
 | v2.0    | Sisa uang saku, persentase per pos, peringatan | ⬜ Belum   |
 
 Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulang
@@ -74,9 +74,9 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 
 ## Iterasi 4 — Polish
 
-- [ ] I4-01 Tampilan nyaman di HP dan laptop
-- [ ] I4-02 README dengan tangkapan layar dan link demo
-- [ ] I4-03 `npm run build` berhasil di komputer sendiri
+- [x] I4-01 Tampilan nyaman di HP dan laptop
+- [ ] I4-02 README dengan tangkapan layar dan link demo (README sudah ditulis; menunggu tangkapan layar dan link demo aktif)
+- [x] I4-03 `npm run build` berhasil di komputer sendiri
 - [ ] I4-04 Repo diubah ke publik dan situs tayang di GitHub Pages (garis finis)
 
 **Selesai kalau:** repo siap ditunjukkan sebagai portofolio dan situs tayang di GitHub Pages.
@@ -120,6 +120,7 @@ Catat setiap kali kamu mundur, mengulang butir, atau mengubah konsep. Satu baris
 | 15 Des 2026 | I1   | I1  | I1-09 sampai I1-11            | Selesai dan lolos tes manual (struk, tampilan responsif, animasi mencetak); Iterasi 1 selesai (K47) |
 | 16 Des 2026 | I2   | I2  | I2-01 sampai I2-04            | Konsep "hitungan" menggantikan rencana per bulan; dikerjakan sekaligus (K48). Selesai dan lolos tes manual; template ditunda (K49) |
 | 16 Des 2026 | I3   | I3  | I3-01, I3-02                  | Target tabungan sempat dibangun lalu dibatalkan; I3-02 diganti persentase alokasi per kategori (K52). Unduh PNG dan PDF memakai opsi gambar dibungkus PDF (K51); cadangan data tidak dibuat (K53). Dikerjakan sekaligus dan lolos tes manual |
+| 16 Des 2026 | I4   | I4  | I4-01 sampai I4-03            | Persiapan deploy dikerjakan sekaligus: sisa template diarsipkan, README di akar, `base` dan workflow Pages (K54, K55), input 16px (K56). I4-01 dan I4-03 lolos uji; I4-02 menunggu tangkapan layar; I4-04 menunggu repo dijadikan publik |
 
 ## Ide di luar rencana (parkir dulu)
 

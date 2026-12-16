@@ -145,10 +145,10 @@ Setiap kebutuhan punya bukti selesai yang bisa dicek.
 
 | ID    | Yang harus bisa                                    | Bukti selesai                          |
 | ----- | -------------------------------------------------- | -------------------------------------- |
-| I4-01 | Tampilan nyaman di HP dan laptop                   | Dicek di dua ukuran layar              |
-| I4-02 | README lengkap dengan tangkapan layar dan link demo | README terisi                          |
-| I4-03 | `npm run build` berhasil di komputer sendiri       | Folder `dist` terbentuk tanpa error    |
-| I4-04 | Repo diubah ke publik dan situs tayang di GitHub Pages (garis finis) | Link publik bisa dibuka |
+| I4-01 | Tampilan nyaman di HP dan laptop; kolom isian berukuran huruf 16px supaya iOS tidak memperbesar layar saat difokuskan (K56) | Dicek di mode perangkat browser (lebar HP dan laptop) dan lewat `npm run preview` |
+| I4-02 | README di akar repo (K54) lengkap dengan tangkapan layar (`02_Desain/tangkapan/input-desktop.png`, `input-hp.png`, `cetak-struk.png`) dan link demo | README terisi, gambar tampil, link demo bisa dibuka |
+| I4-03 | `npm run build` berhasil di komputer sendiri; `base` `/monthly-budgeting/` aktif hanya saat build dan preview (K55) | Folder `dist` terbentuk tanpa error; `npm run preview` terbuka di `/monthly-budgeting/` |
+| I4-04 | Repo diubah ke publik, Pages diatur ke sumber GitHub Actions, lalu push ke `main` menjalankan `.github/workflows/deploy.yml` (K55) dan situs tayang (garis finis) | Link publik bisa dibuka |
 
 ### v2.0
 
