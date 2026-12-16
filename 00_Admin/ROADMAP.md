@@ -13,9 +13,9 @@ Kode seperti `I1-03` adalah nomor kebutuhan. Penjelasan lengkapnya ada di `PRD.m
 | 0       | Dokumen, repo, kerangka Svelte lokal      | ✅ Selesai |
 | 1       | MVP: input pos, total, tampilan struk     | ✅ Selesai |
 | 2       | Simpan data, riwayat hitungan, judul struk | ✅ Selesai |
-| 3       | Export gambar/PDF dan target tabungan     | ⬜ Belum   |
+| 3       | Export gambar/PDF dan persentase alokasi  | ✅ Selesai |
 | 4       | Polish, build lokal, deploy (garis finis) | ⬜ Belum   |
-| v2.0    | Sisa uang saku, persentase, peringatan    | ⬜ Belum   |
+| v2.0    | Sisa uang saku, persentase per pos, peringatan | ⬜ Belum   |
 
 Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulang
 
@@ -63,12 +63,12 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 
 **Catatan belajar:** _isi sendiri_
 
-## Iterasi 3 — Export dan tabungan
+## Iterasi 3 — Export dan persentase
 
-- [ ] I3-01 Unduh struk sebagai gambar atau PDF
-- [ ] I3-02 Target tabungan dan progresnya
+- [x] I3-01 Unduh struk sebagai PNG dan PDF
+- [x] I3-02 Persentase tiap kategori terhadap total alokasi (tampil di panel dan struk)
 
-**Selesai kalau:** struk bisa diunduh dan target tabungan tampil di struk.
+**Selesai kalau:** struk bisa diunduh sebagai PNG dan PDF, dan persentase tiap kategori tampil di panel dan struk.
 
 **Catatan belajar:** _isi sendiri_
 
@@ -86,7 +86,7 @@ Legenda: ⬜ Belum · 🟨 Sedang dikerjakan · ✅ Selesai · 🔁 Perlu diulan
 ## v2.0 — Hitung lanjutan
 
 - [ ] V2-01 Uang saku dan sisa
-- [ ] V2-02 Persentase tiap pos
+- [ ] V2-02 Persentase tiap pos (persentase tiap kategori sudah ada sejak I3-02)
 - [ ] V2-03 Peringatan kalau alokasi melebihi uang saku
 
 **Selesai kalau:** struk menampilkan sisa dan persentase, dan peringatan muncul saat alokasi melebihi uang saku.
@@ -119,6 +119,7 @@ Catat setiap kali kamu mundur, mengulang butir, atau mengubah konsep. Satu baris
 | 15 Des 2026 | I1   | I1  | I1-09 sampai I1-11            | Dikerjakan sekaligus dalam satu sesi dan satu cabang, satu commit kode dan satu commit dokumen (K47); acuan gaya di `02_Desain/gaya_tampilan.md` |
 | 15 Des 2026 | I1   | I1  | I1-09 sampai I1-11            | Selesai dan lolos tes manual (struk, tampilan responsif, animasi mencetak); Iterasi 1 selesai (K47) |
 | 16 Des 2026 | I2   | I2  | I2-01 sampai I2-04            | Konsep "hitungan" menggantikan rencana per bulan; dikerjakan sekaligus (K48). Selesai dan lolos tes manual; template ditunda (K49) |
+| 16 Des 2026 | I3   | I3  | I3-01, I3-02                  | Target tabungan sempat dibangun lalu dibatalkan; I3-02 diganti persentase alokasi per kategori (K52). Unduh PNG dan PDF memakai opsi gambar dibungkus PDF (K51); cadangan data tidak dibuat (K53). Dikerjakan sekaligus dan lolos tes manual |
 
 ## Ide di luar rencana (parkir dulu)
 

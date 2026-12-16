@@ -77,16 +77,16 @@ Aturan: berkas yang sudah tidak dipakai tidak dihapus, tapi dipindah ke `99_Arsi
 - Total per kategori dan total keseluruhan.
 - Output bergaya struk belanja.
 - Data tersimpan di browser.
-- Template bulanan.
+- Riwayat hitungan (banyak hitungan tersimpan, dibuat baru atau digandakan).
 - Export struk jadi gambar atau PDF.
-- Target tabungan.
+- Persentase tiap kategori terhadap total alokasi.
 - Antarmuka berbahasa Indonesia dengan mata uang Rupiah.
 - Deploy ke GitHub Pages.
 
 **Rencana v2.0 (dikerjakan setelah ide utama selesai):**
 
 - Sisa uang saku.
-- Persentase tiap pos.
+- Persentase tiap pos (persentase tiap kategori sudah masuk v1, K52).
 - Peringatan kalau alokasi melebihi uang saku.
 
 **Tidak masuk:**
@@ -134,12 +134,12 @@ Setiap kebutuhan punya bukti selesai yang bisa dicek.
 | I2-03 | Tombol Hitungan baru (kosong) dan Gandakan (salinan hitungan aktif, judul + " (salinan)", pos beride baru) | Salinan langsung aktif dan mengubahnya tidak mengubah aslinya |
 | I2-04 | Kolom Judul struk (maks 30 karakter, bawaan "Rencana Bulan Ini") tampil di struk menggantikan teks tetap | Judul panjang patah baris, lebar kertas tetap |
 
-### Iterasi 3: Export dan tabungan
+### Iterasi 3: Export dan persentase
 
 | ID    | Yang harus bisa                                    | Bukti selesai                         |
 | ----- | -------------------------------------------------- | ------------------------------------- |
-| I3-01 | Mengunduh struk sebagai gambar atau PDF            | Berkas hasil unduhan bisa dibuka      |
-| I3-02 | Menetapkan target tabungan dan melihat progresnya  | Target dan progres tampil di struk    |
+| I3-01 | Mengunduh struk sebagai PNG (library `html-to-image`) dan PDF (gambar struk dibungkus `jsPDF`, dimuat hanya saat tombol PDF diklik); hanya kertas yang difoto; nama berkas dari judul dan bulan (K51) | Berkas PNG dan PDF bisa dibuka, tajam, font struk benar |
+| I3-02 | Persentase tiap kategori terhadap total alokasi, dibulatkan bulat dengan jumlah tepat 100% (K52); tampil di panel ringkasan dan di struk, di bawah garis putus-putus dan di atas TOTAL ALOKASI | Contoh Rp 1.550.000 / 510.000 / 500.000 menjadi 61% / 20% / 19%; ikut terunduh di PNG dan PDF |
 
 ### Iterasi 4: Polish
 
@@ -176,7 +176,7 @@ Detail teknis (misalnya alat build dan cara deploy) diputuskan di Iterasi 0 dan 
 | Waktu bentrok dengan skripsi                       | Proyek mandek                  | Tugas kecil, tanpa tenggat keras, boleh libur        |
 | Fitur terus bertambah (scope creep)                | Tidak ada yang selesai         | Ide baru masuk catatan keputusan, dikerjakan setelah iterasi berjalan |
 | Pengaturan deploy ke GitHub Pages membingungkan    | Masalah baru ketahuan di akhir | `npm run build` dicek di laptop sebelum deploy (I4-03); deploy sebagai butir terakhir (K24) |
-| Data di browser hilang kalau cache dihapus         | Rencana bulanan hilang         | Dicatat sebagai batasan; opsi cadangan dibahas di Iterasi 2 |
+| Data di browser hilang kalau cache dihapus         | Rencana bulanan hilang         | Dicatat sebagai batasan; cadangan data tidak dibuat, diterima sebagai batasan (K30, K53) |
 
 ## Kriteria selesai
 
